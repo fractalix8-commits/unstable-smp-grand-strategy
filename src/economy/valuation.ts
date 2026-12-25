@@ -2,7 +2,8 @@ import { getItemDefinition, type CurrencyPurse, type ItemInventory, type ItemMar
 
 export function valueGoods(inventory: ItemInventory, market: ItemMarket): number {
   return Object.entries(inventory).reduce((total, [itemId, quantity]) => {
-    if (!quantity || quantity <= 0) return total;
+    if (quantity === undefined || quantity === 0) return total;
+    if (!Number.isSafeInteger(quantity) || quantity < 0) throw new Error(`Invalid goods quantity for ${itemId}`);
     getItemDefinition(itemId);
     const price = market[itemId as keyof ItemMarket];
     if (!Number.isFinite(price) || price < 0) throw new Error(`Missing or invalid market quote for ${itemId}`);
@@ -13,7 +14,8 @@ export function valueGoods(inventory: ItemInventory, market: ItemMarket): number
 /** Currency purchasing power uses fixed face value, never the commodity quote. */
 export function valueCurrency(purse: CurrencyPurse): number {
   return Object.entries(purse).reduce((total, [itemId, quantity]) => {
-    if (!quantity || quantity <= 0) return total;
+    if (quantity === undefined || quantity === 0) return total;
+    if (!Number.isSafeInteger(quantity) || quantity < 0) throw new Error(`Invalid currency quantity for ${itemId}`);
     const denomination = getItemDefinition(itemId).denominationTP;
     if (denomination === undefined) throw new Error(`${itemId} is not a currency denomination`);
     return total + quantity * denomination;
