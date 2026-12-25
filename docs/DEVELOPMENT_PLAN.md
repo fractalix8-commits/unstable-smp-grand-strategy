@@ -7,7 +7,7 @@ Snapshot: 2026-12-25. This plan records observed integration state; it does not 
 | Integration | Observed state | Decision |
 |---|---|---|
 | GitHub | Connected to `fractalix8-commits/unstable-smp-grand-strategy`; read/write access | Continue in short-lived branches and validate through pull-request CI |
-| GitHub Actions | Main commit `18f50b4` has CI run #55 in progress; main run #52 for `378846f` completed successfully | Re-check the latest run before merging any branch |
+| GitHub Actions | Main commit `ba25d2c` has CI run #66 queued; run #62 for `6debcd2` completed successfully, while runs #63–65 were in progress | Re-check the latest run before merging any branch |
 | Supabase | Connector responds; no projects are visible to the connected account. Migration and API code are prepared, but not connected to a live project | Do not create a project or apply the migration until the owner approves the target and any cost |
 | Render | Workspace is visible; no projects, services or Postgres instances were found | No service or paid infrastructure created |
 | Figma | Connected account is visible, but its team seat is View | Inspect only; request an Editor seat before attempting design writes |
@@ -18,22 +18,26 @@ Snapshot: 2026-12-25. This plan records observed integration state; it does not 
 ## Current implementation status
 
 ### Implemented foundations
-- React/TypeScript/Vite campaign screen with day advancement, a world chronicle and an item market.
+- React/TypeScript/Vite campaign screen with local day advancement, a world chronicle and an item market.
 - Deterministic economy with a starter item catalogue, TP commodity values and fixed physical currency denominations.
+- A combined `CampaignState` containing the economic simulation and autonomous world state.
 - Opening world state with three provisional character references: Spoke, JamatoP and Wemmbu.
 - Deterministic political/economic autonomy decisions based on provisional traits and current context.
 - Initial world actions include consolidation, alliance-seeking, influence growth, trade intent and waiting. Some actions currently produce a decision/event only; not all have full economic or political effects.
 - Pending alliance proposals with player accept/reject controls and relationship changes.
 - Player-created factions, validated against characters that exist in the current save. No starting canon faction is invented without opening-episode evidence.
-- Supabase SQL migration and authenticated Node.js API. Save creation uses an RPC to create the save and initial snapshot atomically; the API rejects obviously stale order ticks.
+- Supabase SQL migration and authenticated Node.js API.
+- Save creation uses `create_save_with_snapshot` to atomically create save metadata and the initial full campaign snapshot.
+- `POST /api/saves/:id/advance` loads the latest snapshot, advances game and world time together, and calls `advance_save_with_snapshot` to atomically update the save tick, append a snapshot and record generated events. The RPC locks the save row and rejects stale tick writes.
 - GitHub Actions runs tests and the production build.
 
 ### Not yet implemented or connected
 - The starter item catalogue is not exhaustive.
-- Supabase migration has not been applied and no live Supabase project is connected.
+- Supabase migration has not been applied and no live Supabase project is connected; the API cannot persist live user data yet.
 - Render has no service; there is no deployed API or website.
-- The frontend still uses local in-memory state and is not connected to authentication or persistent saves.
-- Pending player orders are stored but not executed by a simulation worker; stale-tick checking and order insertion are not yet one transactional operation.
+- The frontend still uses local in-memory state and is not connected to authentication or the persistent campaign API.
+- Player orders can be recorded as pending, but they are not yet interpreted, validated and executed by the campaign engine.
+- The save-advance endpoint advances the simulation, but the UI does not call it.
 - Only three opening character references exist. Personality values are neutral provisional simulation baselines, not researched canonical traits.
 - The later Ashswag seed is recorded but not dynamically inserted into world state when its disclosure episode arrives.
 - The lore panel is currently fixed to episode 1; dynamic episode-based disclosure is not wired to campaign time.
@@ -48,9 +52,16 @@ Snapshot: 2026-12-25. This plan records observed integration state; it does not 
 - Opening character records previously referenced IDs that did not exist in the canon registry. This branch corrects the IDs and adds a test requiring every opening/future character seed to reference a real source record.
 - E001 plot details and the E011 Ashswag report remain `COMMUNITY_REPORT` until checked against creator videos. They are not promoted to verified canon.
 
+## Persistence and integrity review
+
+- The current API uses the caller's Supabase access token with the public anon key, preserving row-level security; it does not require a service-role key in the frontend.
+- The SQL migration remains unapplied. Before applying it, review the `SECURITY DEFINER` save-ownership helper, its search path and function grants against Supabase security guidance.
+- `campaignFingerprint` currently summarizes the main game state and several world fields, but a follow-up integrity test should ensure every mutable persisted field is represented. In particular, character wealth, evidence/source metadata and the latest decision list should be reviewed for hash coverage.
+- Tick advancement is protected by a database row lock and stale-tick check. Player-order insertion and eventual execution still need a single validated transactional path.
+
 ## CI findings
 
-A previous CI run failed because the net-worth test expected 305 TP when the implemented accounting rules correctly produced 233 TP: one diamond held as a good was valued at its 28 TP market quote, while the currency purse retained 205 TP of fixed denomination value. The later test expectation was corrected to 233 TP. Main commit `378846f` then passed CI run #52. Main commit `18f50b4` was still running CI run #55 at the time of this snapshot.
+A previous CI run failed because the net-worth test expected 305 TP when the implemented accounting rules correctly produced 233 TP: one diamond held as a good was valued at its 28 TP market quote, while the currency purse retained 205 TP of fixed denomination value. The later test expectation was corrected to 233 TP. Main commit `378846f` passed CI run #52, and main commit `6debcd2` passed CI run #62. Main commit `ba25d2c` had run #66 queued at the time of this snapshot.
 
 ## Product invariants
 
@@ -87,6 +98,7 @@ A previous CI run failed because the net-worth test expected 305 TP when the imp
 - [x] Add a deterministic autonomy pass and initial diplomatic proposals.
 - [x] Add player accept/reject decisions for pending diplomacy.
 - [x] Add player-created faction validation.
+- [x] Combine economic and autonomous world state into one campaign snapshot.
 - [ ] Expand the opening roster only when source evidence supports each character.
 - [ ] Research personality, motivations, knowledge and relationships instead of using neutral baselines.
 - [ ] Give every autonomous action a complete, validated consequence.
@@ -94,11 +106,14 @@ A previous CI run failed because the net-worth test expected 305 TP when the imp
 - [ ] Add faction membership, leadership and stability transitions with tests.
 
 ### Phase 3 — Persistence and accounts
+- [x] Add atomic initial save + snapshot creation.
+- [x] Add atomic tick advancement with row locking, stale-write protection, snapshots and event records.
 - [ ] Review and test the SQL migration, especially RLS helper security and grants.
 - [ ] Choose/confirm the Supabase project and cost.
 - [ ] Apply migrations to the approved project.
 - [ ] Implement authenticated frontend sessions and owner-scoped save access.
-- [ ] Implement transactional order execution, event history and snapshot restore.
+- [ ] Connect the frontend to save/load/advance endpoints.
+- [ ] Implement transactional player-order validation and execution.
 - [ ] Verify save isolation with multiple test accounts.
 
 ### Phase 4 — Playable frontend
@@ -147,6 +162,6 @@ A first meaningful playable slice is complete only when:
 
 1. Merge the lore-source correction and source-reference integrity tests.
 2. Implement dynamic episode disclosure and future-character introduction.
-3. Add a transactional worker for pending player orders and snapshots.
-4. Expand researched character and faction behaviour.
-5. Connect Supabase and deploy only after explicit approval.
+3. Connect the frontend to the authenticated save/load/advance API after Supabase approval.
+4. Add transactional player-order validation/execution and fingerprint coverage tests.
+5. Expand researched character and faction behaviour.
