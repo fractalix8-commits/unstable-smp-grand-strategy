@@ -11,7 +11,7 @@ export interface CharacterIndexRecord {
 export interface FactionIndexRecord {
   id: string;
   displayName: string;
-  firstSeenEpisode: number | null;
+  firstSeenEpisode: number;
   evidence: EvidenceClass;
   sourceUrl: string;
 }
