@@ -13,6 +13,7 @@ The initial migration is `supabase/migrations/0001_initial_schema.sql`.
 ## Important implementation notes
 - The migration is prepared but has **not** been applied: no Supabase project exists in the connected account yet.
 - Canonical records must be populated from researched sources before being presented as verified.
+- Save creation uses the `create_save_with_snapshot` RPC so the save and its initial state snapshot are written atomically.
 - The API must validate all orders and ownership before writing any state changes.
 - Use transactions for order execution, event append, inventory updates and snapshot creation.
 - Never let the AI provider write directly to these tables.
