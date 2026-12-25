@@ -4,11 +4,13 @@ import { calculateNetWorthTP, valueCurrency, valueGoods } from '../economy/valua
 import { createInitialState } from '../engine/initialState';
 import { getItemPriceChange, getPublicTrustLabel, getStabilityLabel, reduceGame } from '../engine/reducer';
 import { getDisclosedLore } from '../lore/records';
-import { advanceWorldAutonomy, createOpeningWorld, respondToDiplomaticProposal } from '../engine/world';
+import { advanceWorldAutonomy, createOpeningWorld, createWorldFaction, respondToDiplomaticProposal } from '../engine/world';
 
 export default function App() {
   const [state, setState] = useState(() => createInitialState());
   const [world, setWorld] = useState(() => createOpeningWorld());
+  const [factionName, setFactionName] = useState('');
+  const [factionLeader, setFactionLeader] = useState('spoke');
   const lore = useMemo(() => getDisclosedLore(1), []);
   const trustLabel = getPublicTrustLabel(state.publicTrust);
   const trustPosition = `${(state.publicTrust + 100) / 2}%`;
@@ -52,6 +54,25 @@ export default function App() {
           <small>{actor.personalityConfidence.replaceAll('_',' ').toLowerCase()} · influence {actor.influence}</small>
         </div>)}
         <p className="muted">Confirmed starting factions: {Object.keys(world.factions).length}. No organization is invented just to fill the map.</p>
+        <div className="faction-create">
+          <label htmlFor="faction-name">CREATE AN ALTERNATE-HISTORY FACTION</label>
+          <input id="faction-name" value={factionName} onChange={event => setFactionName(event.target.value)} placeholder="Organisation name" maxLength={50}/>
+          <select value={factionLeader} onChange={event => setFactionLeader(event.target.value)}>
+            {Object.values(world.characters).map(actor => <option key={actor.id} value={actor.id}>{actor.displayName}</option>)}
+          </select>
+          <button disabled={!factionName.trim()} onClick={() => {
+            const id = `player-faction-${Object.keys(world.factions).length + 1}`;
+            setWorld(current => createWorldFaction(current, {
+              id, displayName: factionName.trim(), leaderCharacterId: factionLeader,
+              objectives: ['Player-defined political objectives'], influence: 1, stability: 50
+            }));
+            setFactionName('');
+          }}>Establish faction</button>
+        </div>
+        {Object.values(world.factions).map(faction => <div className="lore" key={faction.id}>
+          <p><strong>{faction.displayName}</strong> · led by {world.characters[faction.leaderCharacterId]?.displayName}</p>
+          <small>{faction.memberCharacterIds.length} members · stability {faction.stability} · influence {faction.influence}</small>
+        </div>)}
       </article>
       <article className="panel"><div className="panel-head"><div><div className="eyebrow">AUTONOMOUS DECISIONS</div><h3>Political activity</h3></div><span className="counter">{world.proposals.filter(p => p.status === 'pending').length} PENDING</span></div>
         {world.decisions.length === 0 ? <p className="muted">Advance time to let characters make independent decisions.</p> : world.decisions.map(decision => <div className="lore" key={decision.actorId}>
