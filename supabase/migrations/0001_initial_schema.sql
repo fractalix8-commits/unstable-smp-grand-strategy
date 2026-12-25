@@ -351,3 +351,63 @@ end;
 $$;
 
 grant execute on function public.create_save_with_snapshot(text, bigint, jsonb, text) to authenticated;
+
+
+create or replace function public.advance_save_with_snapshot(
+  p_save_id uuid,
+  p_expected_tick bigint,
+  p_new_tick bigint,
+  p_state jsonb,
+  p_state_hash text,
+  p_events jsonb
+)
+returns jsonb
+language plpgsql
+security invoker
+set search_path = public
+as $$
+declare
+  save_row public.saves;
+  snapshot_id uuid;
+  event_row jsonb;
+begin
+  select * into save_row
+  from public.saves
+  where id = p_save_id
+  for update;
+
+  if not found then
+    raise exception 'SAVE_NOT_FOUND';
+  end if;
+  if save_row.world_tick <> p_expected_tick then
+    raise exception 'STALE_WORLD_TICK';
+  end if;
+  if p_new_tick <> p_expected_tick + 1 then
+    raise exception 'INVALID_TICK_INCREMENT';
+  end if;
+
+  update public.saves
+  set world_tick = p_new_tick, updated_at = now()
+  where id = p_save_id;
+
+  insert into public.world_snapshots (save_id, world_tick, state_version, state, state_hash)
+  values (p_save_id, p_new_tick, save_row.state_version, p_state, p_state_hash)
+  returning id into snapshot_id;
+
+  for event_row in select * from jsonb_array_elements(coalesce(p_events, '[]'::jsonb))
+  loop
+    insert into public.game_events (save_id, world_tick, event_type, title, description)
+    values (
+      p_save_id,
+      p_new_tick,
+      coalesce(event_row->>'event_type', 'world'),
+      coalesce(event_row->>'title', 'World event'),
+      coalesce(event_row->>'description', '')
+    );
+  end loop;
+
+  return jsonb_build_object('save_id', p_save_id, 'world_tick', p_new_tick, 'snapshot_id', snapshot_id);
+end;
+$$;
+
+grant execute on function public.advance_save_with_snapshot(uuid, bigint, bigint, jsonb, text, jsonb) to authenticated;
