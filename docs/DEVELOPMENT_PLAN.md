@@ -7,7 +7,7 @@ Snapshot: 2026-12-25. This plan records observed integration state; it does not 
 | Integration | Observed state | Decision |
 |---|---|---|
 | GitHub | Connected to `fractalix8-commits/unstable-smp-grand-strategy`; read/write access | Continue in short-lived branches and validate through pull-request CI |
-| GitHub Actions | Main commit `ba25d2c` has CI run #66 queued; run #62 for `6debcd2` completed successfully, while runs #63–65 were in progress | Re-check the latest run before merging any branch |
+| GitHub Actions | Main commit `acfbbe3` had run #75 in progress; runs #67–71 completed successfully. Lore-provenance PR #2 has its own verification run in progress | Re-check the latest run before merging |
 | Supabase | Connector responds; no projects are visible to the connected account. Migration and API code are prepared, but not connected to a live project | Do not create a project or apply the migration until the owner approves the target and any cost |
 | Render | Workspace is visible; no projects, services or Postgres instances were found | No service or paid infrastructure created |
 | Figma | Connected account is visible, but its team seat is View | Inspect only; request an Editor seat before attempting design writes |
@@ -18,8 +18,9 @@ Snapshot: 2026-12-25. This plan records observed integration state; it does not 
 ## Current implementation status
 
 ### Implemented foundations
-- React/TypeScript/Vite campaign screen with local day advancement, a world chronicle and an item market.
+- React/TypeScript/Vite campaign screen with local day advancement, a world chronicle, item market and player faction creation.
 - Deterministic economy with a starter item catalogue, TP commodity values and fixed physical currency denominations.
+- TP-backed goods trade transactions with value-conservation tests and validation of non-negative whole-number quantities.
 - A combined `CampaignState` containing the economic simulation and autonomous world state.
 - Opening world state with three provisional character references: Spoke, JamatoP and Wemmbu.
 - Deterministic political/economic autonomy decisions based on provisional traits and current context.
@@ -29,10 +30,12 @@ Snapshot: 2026-12-25. This plan records observed integration state; it does not 
 - Supabase SQL migration and authenticated Node.js API.
 - Save creation uses `create_save_with_snapshot` to atomically create save metadata and the initial full campaign snapshot.
 - `POST /api/saves/:id/advance` loads the latest snapshot, advances game and world time together, and calls `advance_save_with_snapshot` to atomically update the save tick, append a snapshot and record generated events. The RPC locks the save row and rejects stale tick writes.
+- Campaign fingerprints include autonomous world state, with CI coverage.
 - GitHub Actions runs tests and the production build.
 
 ### Not yet implemented or connected
 - The starter item catalogue is not exhaustive.
+- TP-backed goods trading exists in the engine, but autonomous trade intent does not yet create a fully specified trade agreement or settle NPC inventories.
 - Supabase migration has not been applied and no live Supabase project is connected; the API cannot persist live user data yet.
 - Render has no service; there is no deployed API or website.
 - The frontend still uses local in-memory state and is not connected to authentication or the persistent campaign API.
@@ -41,7 +44,7 @@ Snapshot: 2026-12-25. This plan records observed integration state; it does not 
 - Only three opening character references exist. Personality values are neutral provisional simulation baselines, not researched canonical traits.
 - The later Ashswag seed is recorded but not dynamically inserted into world state when its disclosure episode arrives.
 - The lore panel is currently fixed to episode 1; dynamic episode-based disclosure is not wired to campaign time.
-- The autonomy model is an initial deterministic rules system, not an AI model. Trade intent does not yet create a fully specified trade agreement or settle inventories.
+- The autonomy model is an initial deterministic rules system, not an AI model.
 - There is no interactive world map or complete grand-strategy screen suite.
 - There is no provider-neutral AI adapter or natural-language command execution.
 - There is no Android APK build because there is no deployed web URL.
@@ -56,12 +59,12 @@ Snapshot: 2026-12-25. This plan records observed integration state; it does not 
 
 - The current API uses the caller's Supabase access token with the public anon key, preserving row-level security; it does not require a service-role key in the frontend.
 - The SQL migration remains unapplied. Before applying it, review the `SECURITY DEFINER` save-ownership helper, its search path and function grants against Supabase security guidance.
-- `campaignFingerprint` currently summarizes the main game state and several world fields, but a follow-up integrity test should ensure every mutable persisted field is represented. In particular, character wealth, evidence/source metadata and the latest decision list should be reviewed for hash coverage.
+- Campaign fingerprints now include the autonomous world fields. Keep tests covering all mutable persisted state as the schema evolves.
 - Tick advancement is protected by a database row lock and stale-tick check. Player-order insertion and eventual execution still need a single validated transactional path.
 
 ## CI findings
 
-A previous CI run failed because the net-worth test expected 305 TP when the implemented accounting rules correctly produced 233 TP: one diamond held as a good was valued at its 28 TP market quote, while the currency purse retained 205 TP of fixed denomination value. The later test expectation was corrected to 233 TP. Main commit `378846f` passed CI run #52, and main commit `6debcd2` passed CI run #62. Main commit `ba25d2c` had run #66 queued at the time of this snapshot.
+A previous CI run failed because the net-worth test expected 305 TP when the implemented accounting rules correctly produced 233 TP: one diamond held as a good was valued at its 28 TP market quote, while the currency purse retained 205 TP of fixed denomination value. The later test expectation was corrected to 233 TP. Main runs #67–71 subsequently passed, covering goods trading, quantity validation and campaign fingerprint coverage. Main run #75 and the lore-provenance PR verification were still in progress at the time of this snapshot.
 
 ## Product invariants
 
