@@ -54,12 +54,12 @@ The migration is in `supabase/migrations/0001_initial_schema.sql`. It must be ap
 
 ## Architecture principles
 
-- Canonical lore is immutable source data with provenance and confidence labels.
+- Canonical lore is immutable source data with provenance, confidence and spoiler disclosure rules.
 - Simulation state belongs to a save and may diverge from canon.
 - The simulation engine is deterministic for a given seed and sequence of player orders.
 - TP is the actual money unit. Coal is a 1 TP coin and diamond is a 100 TP note; commodity market quotes are separate from those fixed face values.
 - Every registered item has a market value in TP. Unknown items are rejected until priced and registered.
 - AI may interpret intent and draft proposals; validated game rules alone mutate state.
-- Conflict is represented abstractly through readiness, supply, stability and territorial control, not real-world weapon or tactical instructions.
+- Conflict is represented abstractly through readiness, supply, stability and territorial control.
 
-See `docs/ARCHITECTURE.md`, `docs/DATABASE.md` and `docs/LORE_RESEARCH.md`.
+See `docs/ARCHITECTURE.md`, `docs/DATABASE.md`, `docs/LORE_RESEARCH.md` and `docs/DEVELOPMENT_PLAN.md`.
