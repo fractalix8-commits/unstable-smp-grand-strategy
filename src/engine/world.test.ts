@@ -15,6 +15,22 @@ describe('alternate-history world state', () => {
     expect(advanceWorldAutonomy(world)).toEqual(advanceWorldAutonomy(world));
   });
 
+  it('turns consolidation decisions into a real stability change', () => {
+    const start = createOpeningWorld(8);
+    const actor = start.characters.spoke;
+    const pressured = {
+      ...start,
+      stability: 5,
+      characters: {
+        ...start.characters,
+        spoke: { ...actor, personality: { ambition: 0, caution: 100, sociability: 0, pragmatism: 0, opportunism: 100 } }
+      }
+    };
+    const next = advanceWorldAutonomy(pressured);
+    expect(next.decisions.find(decision => decision.actorId === 'spoke')?.action).toBe('CONSOLIDATE');
+    expect(next.characters.spoke.personalStability).toBe(51);
+  });
+
   it('creates diplomatic proposals without forcing acceptance', () => {
     let world = createOpeningWorld(2024);
     world = setRelationship(world, 'spoke', 'jamatop', 80);
