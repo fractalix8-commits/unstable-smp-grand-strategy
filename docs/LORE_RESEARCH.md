@@ -45,6 +45,43 @@ Creator videos are primary evidence. Official video descriptions and metadata ar
 - For each faction, research must establish first appearance, founding/formation, leadership, membership changes, goals, territory or institutional base, status changes, and the episode that reveals each fact.
 - The official hub independently surfaces selected later organizations, including NULL, Cindercrest and LAW, but does not provide a complete historical register.
 
+
+### Indexed first appearances — community evidence only
+The current source-labelled registry imports the 57-name character index and the 18-name faction index. First-appearance episodes are preserved where the index provides them; missing values remain `null`/UNKNOWN rather than being guessed.
+
+Opening-campaign roster currently uses these Episode 1 references:
+- Spoke / SpokeIsHere
+- JamatoP
+- Wemmbu
+- JumperWho
+- Roshambogames
+
+All five remain `COMMUNITY_REPORT` until reviewed against creator videos. Their simulated personalities begin from a neutral provisional baseline, which is an engine assumption rather than a canonical personality claim.
+
+Faction index first appearances:
+| Faction | First seen |
+|---|---:|
+| Bounty Assassin Team | 9 |
+| Treasure Hunters | 10 |
+| The Invisible Mafia | 11 |
+| District 13 | 25 |
+| Pirates | 30 |
+| JumperWho's Spies | 34 |
+| LAW | 52 |
+| Spoke Galactic Empire | 56 |
+| The Avengers | 54 |
+| Soul Keepers | 75 |
+| Nether Kingdom | 76 |
+| Kingdom of the Caves | 116 |
+| NULL | 119 |
+| Wraiths | 121 |
+| Capitol City Police Force | 122 |
+| Vanguard | 122 |
+| Cindercrest | 129 |
+| The Warriors | 144 |
+
+These episode numbers are community-index metadata, not creator-verified dates. They are used for spoiler gating only; they do not prove a group's founding date, leadership, membership or territory. In particular, the opening campaign begins before the indexed first appearance of The Invisible Mafia and Ashswag (Episode 11).
+
 ### Timeline and places
 - The fan timeline currently records named events including the Destruction of the Wonders, Spoke's Scavenger Hunt and Chunk Ban, Imprisonment in Proton, and Fall of the Invisible Mafia.
 - The character index links named places including Spawn, The Wonders, Roshambo's Civilization, Zam Empire, Proton, Far Lands, Nether Kingdom, The Underworld and The End Civilization.
