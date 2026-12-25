@@ -23,7 +23,7 @@ button{font:inherit;cursor:pointer}.shell{max-width:1180px;margin:auto;padding:3
 .event{display:grid;grid-template-columns:14px 1fr;gap:13px;padding:0 0 20px}
 .dot{width:8px;height:8px;border-radius:50%;background:#82aee3;margin-top:5px;box-shadow:0 0 0 4px #26384d}
 .event small{font-size:9px}.event h4{margin:5px 0;font-size:14px}.event p,.lore p{color:#aab6c5;font-size:12px;line-height:1.6;margin:0}
-.mineral-list{display:grid}.mineral-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 0;border-top:1px solid #293546}
+.mineral-list{display:grid;max-height:560px;overflow:auto;padding-right:5px}.mineral-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 0;border-top:1px solid #293546}
 .mineral-row>div:first-child strong{font-size:12px}.mineral-row small{display:block;font-size:9px;letter-spacing:.02em;margin-top:4px}
 .mineral-quote{text-align:right;white-space:nowrap}.mineral-quote>strong{font-size:13px}.mineral-quote>strong small{display:inline;font-size:9px}.mineral-quote .up{color:#82d5a5}.mineral-quote .down{color:#e49b9b}
 .lore{padding:14px 0;border-top:1px solid #293546}.tag{display:inline-block;font:9px 'DM Mono',monospace;letter-spacing:.06em;padding:4px 6px;border-radius:4px;background:#233346;color:#a8c9ef;margin-bottom:8px}
