@@ -1,40 +1,38 @@
-import type { GameState, MineralInventory, MineralMarket } from './types';
+import type { CurrencyPurse, ItemInventory } from '../economy/catalog';
+import { createInitialItemMarket } from '../economy/market';
+import type { GameState } from './types';
 
-const startingMinerals: MineralInventory = {
-  coal: 64,
-  copper: 24,
-  iron: 32,
-  gold: 12,
-  lapis: 16,
+const startingGoods: ItemInventory = {
+  copper_ingot: 24,
+  iron_ingot: 32,
+  gold_ingot: 12,
+  lapis_lazuli: 16,
   redstone: 20,
-  diamond: 3,
   emerald: 5,
-  ancientDebris: 0
+  ancient_debris: 0,
+  oak_log: 48,
+  stone: 128,
+  bread: 24,
+  ender_pearl: 8
 };
 
-// Values are market quotes in trade points per item, not a spendable currency balance.
-const startingMarket: MineralMarket = {
-  coal: 1,
-  copper: 3,
-  iron: 8,
-  gold: 16,
-  lapis: 5,
-  redstone: 4,
-  diamond: 34,
-  emerald: 22,
-  ancientDebris: 55
+const startingCurrency: CurrencyPurse = {
+  coal: 64,
+  diamond: 3
 };
 
 export function createInitialState(seed = 20240421): GameState {
+  const market = createInitialItemMarket();
   return {
     seed,
     tick: 0,
     day: 1,
     stability: 62,
     publicTrust: 12,
-    minerals: { ...startingMinerals },
-    marketPrices: { ...startingMarket },
-    previousMarketPrices: { ...startingMarket },
+    goodsInventory: { ...startingGoods },
+    currencyPurse: { ...startingCurrency },
+    itemMarketPrices: market,
+    previousItemMarketPrices: { ...market },
     events: [{
       id: 'evt-start',
       tick: 0,
