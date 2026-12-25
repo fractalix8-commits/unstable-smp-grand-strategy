@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createInitialState } from './initialState';
-import { getMineralPriceChange, getPublicTrustLabel, reduceGame, stateFingerprint } from './reducer';
+import { getItemPriceChange, getPublicTrustLabel, reduceGame, stateFingerprint } from './reducer';
 
 describe('deterministic simulation', () => {
   it('replays the same inputs to the same state', () => {
@@ -15,7 +15,7 @@ describe('deterministic simulation', () => {
     const next = reduceGame(start, { type: 'ADVANCE_TICK' });
     expect(start.tick).toBe(0);
     expect(next.tick).toBe(1);
-    expect(start.marketPrices.diamond).toBe(34);
+    expect(start.itemMarketPrices.diamond).toBe(34);
   });
 
   it('keeps public trust inside its signed internal range', () => {
@@ -32,11 +32,12 @@ describe('deterministic simulation', () => {
     expect(getPublicTrustLabel(1)).toBe('Cautiously normal');
   });
 
-  it('moves mineral market quotes independently of mineral inventory', () => {
+  it('reprices goods without changing goods or currency holdings', () => {
     const start = createInitialState(42);
     const next = reduceGame(start, { type: 'ADVANCE_TICK' });
-    expect(next.minerals).toEqual(start.minerals);
-    expect(next.marketPrices.diamond).toBe(28);
-    expect(getMineralPriceChange(next, 'diamond')).toBe(-6);
+    expect(next.goodsInventory).toEqual(start.goodsInventory);
+    expect(next.currencyPurse).toEqual(start.currencyPurse);
+    expect(next.itemMarketPrices.diamond).toBe(28);
+    expect(getItemPriceChange(next, 'diamond')).toBe(-6);
   });
 });
