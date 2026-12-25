@@ -4,9 +4,11 @@ import { calculateNetWorthTP, valueCurrency, valueGoods } from '../economy/valua
 import { createInitialState } from '../engine/initialState';
 import { getItemPriceChange, getPublicTrustLabel, getStabilityLabel, reduceGame } from '../engine/reducer';
 import { getDisclosedLore } from '../lore/records';
+import { advanceWorldAutonomy, createOpeningWorld } from '../engine/world';
 
 export default function App() {
   const [state, setState] = useState(() => createInitialState());
+  const [world, setWorld] = useState(() => createOpeningWorld());
   const lore = useMemo(() => getDisclosedLore(1), []);
   const trustLabel = getPublicTrustLabel(state.publicTrust);
   const trustPosition = `${(state.publicTrust + 100) / 2}%`;
@@ -16,7 +18,7 @@ export default function App() {
 
   return <main className="shell">
     <header className="topbar"><div><div className="eyebrow">ALTERNATE HISTORY SIMULATOR</div><h1>UNSTABLE <span>UNIVERSE</span></h1></div><div className="status"><i/> LOCAL PROTOTYPE</div></header>
-    <section className="hero"><div className="eyebrow">CAMPAIGN 001 · EXPLOIT ARC</div><h2>A world on the edge<br/>of a different future.</h2><p>Begin at the opening of the story. Your decisions will create a separate timeline; canonical history remains untouched.</p><div className="actions"><button className="primary" onClick={() => setState(s => reduceGame(s, {type:'ADVANCE_TICK'}))}>Advance day <span>→</span></button><button onClick={() => setState(createInitialState())}>Restart save</button></div></section>
+    <section className="hero"><div className="eyebrow">CAMPAIGN 001 · EXPLOIT ARC</div><h2>A world on the edge<br/>of a different future.</h2><p>Begin at the opening of the story. Your decisions will create a separate timeline; canonical history remains untouched.</p><div className="actions"><button className="primary" onClick={() => { setState(s => reduceGame(s, {type:'ADVANCE_TICK'})); setWorld(w => advanceWorldAutonomy(w)); }}>Advance day <span>→</span></button><button onClick={() => { setState(createInitialState()); setWorld(createOpeningWorld()); }}>Restart save</button></div></section>
     <section className="metrics">
       <article><label>DAY</label><strong>{String(state.day).padStart(3,'0')}</strong><small>Simulation time</small></article>
       <article><label>WORLD STABILITY</label><strong className="qualitative">{getStabilityLabel(state.stability)}</strong><small>Overall condition</small></article>
@@ -42,6 +44,22 @@ export default function App() {
       </article>
       <article className="panel"><div className="eyebrow">CANON REGISTRY</div><h3>Known at the start</h3><p className="muted">Only information disclosed by the opening episode is shown here. The alternate timeline may diverge freely.</p>
         {lore.map(record => <div className="lore" key={record.id}><span className={`tag ${record.evidence.toLowerCase().replace('_','-')}`}>{record.evidence}</span><p>{record.claim}</p><small>{record.sourceLabel}</small></div>)}
+      </article>
+      <article className="panel"><div className="panel-head"><div><div className="eyebrow">AUTONOMOUS WORLD</div><h3>Opening characters</h3></div><span className="counter">TICK {world.tick}</span></div>
+        <p className="muted">These are real character references from a community-maintained opening-episode recap. Their personality baselines are provisional simulation values, not asserted canon.</p>
+        {Object.values(world.characters).map(actor => <div className="lore" key={actor.id}>
+          <span className="tag community-report">{actor.evidence}</span><p><strong>{actor.displayName}</strong> · {actor.factionId ? world.factions[actor.factionId]?.displayName : 'Unaffiliated'}</p>
+          <small>{actor.personalityConfidence.replaceAll('_',' ').toLowerCase()} · influence {actor.influence}</small>
+        </div>)}
+        <p className="muted">Confirmed starting factions: {Object.keys(world.factions).length}. No organization is invented just to fill the map.</p>
+      </article>
+      <article className="panel"><div className="panel-head"><div><div className="eyebrow">AUTONOMOUS DECISIONS</div><h3>Political activity</h3></div><span className="counter">{world.proposals.filter(p => p.status === 'pending').length} PENDING</span></div>
+        {world.decisions.length === 0 ? <p className="muted">Advance time to let characters make independent decisions.</p> : world.decisions.map(decision => <div className="lore" key={decision.actorId}>
+          <p><strong>{world.characters[decision.actorId]?.displayName}</strong> · {decision.action.replaceAll('_',' ')}</p><small>{decision.reason}</small>
+        </div>)}
+        {world.proposals.filter(p => p.status === 'pending').map(proposal => <div className="lore" key={proposal.id}>
+          <span className="tag">PENDING DIPLOMACY</span><p>{world.characters[proposal.fromCharacterId]?.displayName} proposes an alliance with {world.characters[proposal.toCharacterId]?.displayName}.</p><small>Waiting for a response · Day {proposal.createdTick + 1}</small>
+        </div>)}
       </article>
     </section>
     <footer>BUILD 0.3.0 · SEED {state.seed} · GOODS AND CURRENCY ARE ACCOUNTED SEPARATELY</footer>
