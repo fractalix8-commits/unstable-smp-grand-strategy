@@ -22,6 +22,12 @@ describe('universal item economy', () => {
     expect(calculateNetWorthTP({ diamond: 1 }, { diamond: 2, coal: 5 }, market)).toBe(233);
   });
 
+  it('rejects negative or fractional inventory quantities', () => {
+    const market = createBaseMarket();
+    expect(() => valueGoods({ iron_ingot: -1 }, market)).toThrow('Invalid goods quantity');
+    expect(() => valueCurrency({ coal: 1.5 })).toThrow('Invalid currency quantity');
+  });
+
   it('rejects non-currency items in the currency purse', () => {
     expect(() => valueCurrency({ iron_ingot: 2 } as never)).toThrow('not a currency denomination');
   });
