@@ -4,7 +4,7 @@ import { advanceWorldAutonomy, createOpeningWorld, createWorldFaction, respondTo
 describe('alternate-history world state', () => {
   it('starts with provisional real-character references and no invented canon factions', () => {
     const world = createOpeningWorld();
-    expect(Object.keys(world.characters)).toEqual(['spoke', 'jamatop', 'wemmbu']);
+    expect(Object.keys(world.characters)).toEqual(['spoke', 'jamatop', 'wemmbu', 'jumperwho', 'roshambogames']);
     expect(world.factions).toEqual({});
     expect(world.characters.spoke.evidence).toBe('COMMUNITY_REPORT');
     expect(world.characters.spoke.personalityConfidence).toBe('PROVISIONAL_BASELINE');
