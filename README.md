@@ -9,6 +9,8 @@ A lore-aware grand-strategy sandbox beginning at the Exploit Arc opening. Canoni
 - Data-driven universal item catalog with TP market valuation, fixed currency denominations and deterministic repricing.
 - Initial Supabase schema with save-scoped RLS, canonical lore tables, snapshots, events, orders, character/faction state, territory control and item markets.
 - Authenticated REST API routes for health, save listing/creation/loading and pending player orders.
+- Save creation uses a database RPC to create the save and initial snapshot atomically.
+- Stale-tick player orders are rejected; accepted orders remain pending until a simulation worker is implemented.
 - Supabase and Render are **not configured or deployed**. The SQL migration is prepared but not applied.
 - The item catalog is a starter set, not yet an exhaustive registry of every vanilla Minecraft item.
 
@@ -60,6 +62,6 @@ The migration is in `supabase/migrations/0001_initial_schema.sql`. It must be ap
 - TP is the actual money unit. Coal is a 1 TP coin and diamond is a 100 TP note; commodity market quotes are separate from those fixed face values.
 - Every registered item has a market value in TP. Unknown items are rejected until priced and registered.
 - AI may interpret intent and draft proposals; validated game rules alone mutate state.
-- Conflict is represented abstractly through readiness, supply, stability and territorial control, not real-world weapon or tactical instructions.
+- Conflict is represented abstractly through readiness, supply, stability and territorial control.
 
-See `docs/ARCHITECTURE.md`, `docs/DATABASE.md` and `docs/LORE_RESEARCH.md`.
+See `docs/ARCHITECTURE.md`, `docs/DATABASE.md`, `docs/LORE_RESEARCH.md` and `docs/DEVELOPMENT_PLAN.md`.
