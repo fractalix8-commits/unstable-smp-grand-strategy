@@ -3,7 +3,7 @@ import { getItemDefinition, type CurrencyPurse, type ItemInventory, type ItemMar
 export function valueGoods(inventory: ItemInventory, market: ItemMarket): number {
   return Object.entries(inventory).reduce((total, [itemId, quantity]) => {
     if (!quantity || quantity <= 0) return total;
-    const definition = getItemDefinition(itemId);
+    getItemDefinition(itemId);
     const price = market[itemId as keyof ItemMarket];
     if (!Number.isFinite(price) || price < 0) throw new Error(`Missing or invalid market quote for ${itemId}`);
     return total + quantity * price;
@@ -20,28 +20,21 @@ export function valueCurrency(purse: CurrencyPurse): number {
   }, 0);
 }
 
-/** Total net worth keeps spendable currency separate from goods valued at market. */
-export function calculateNetWorthTP(
-  goods: ItemInventory,
-  purse: CurrencyPurse,
-  market: ItemMarket
-): number {
+/** Net worth combines market-valued goods with face-valued currency. */
+export function calculateNetWorthTP(goods: ItemInventory, purse: CurrencyPurse, market: ItemMarket): number {
   return valueGoods(goods, market) + valueCurrency(purse);
 }
 
+/** Spend TP and return change as the largest supported denominations. */
 export function transferCurrency(
   purse: CurrencyPurse,
   amountTP: number
-): { purse: CurrencyPurse; changeTP: number } {
+): { purse: CurrencyPurse; remainingBalanceTP: number } {
   if (!Number.isSafeInteger(amountTP) || amountTP < 0) throw new Error('Currency transfer must be a non-negative whole number of TP');
-  let remaining = amountTP;
-  const next = { ...purse };
-  const diamonds = Math.min(next.diamond ?? 0, Math.floor(remaining / 100));
-  next.diamond = (next.diamond ?? 0) - diamonds;
-  remaining -= diamonds * 100;
-  const coal = Math.min(next.coal ?? 0, remaining);
-  next.coal = (next.coal ?? 0) - coal;
-  remaining -= coal;
-  if (remaining > 0) throw new Error('Insufficient currency');
-  return { purse: next, changeTP: amountTP };
+  const balance = valueCurrency(purse);
+  if (balance < amountTP) throw new Error('Insufficient currency');
+  const remainingBalanceTP = balance - amountTP;
+  const diamonds = Math.floor(remainingBalanceTP / 100);
+  const coal = remainingBalanceTP % 100;
+  return { purse: { diamond: diamonds, coal }, remainingBalanceTP };
 }
