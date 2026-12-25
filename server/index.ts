@@ -1,5 +1,7 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { createInitialState } from '../src/engine/initialState.js';
+import { stateFingerprint } from '../src/engine/reducer.js';
 
 type ApiUser = { id: string };
 type AuthContext = { client: SupabaseClient; user: ApiUser };
@@ -103,13 +105,15 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
     const name = typeof body.name === 'string' ? body.name.trim().slice(0, 80) : '';
     const seed = Number.isSafeInteger(body.seed) ? Number(body.seed) : 20240421;
     if (!name) return send(res, 400, { error: 'A save name is required' });
-    const { data, error } = await auth.client
-      .from('saves')
-      .insert({ owner_id: auth.user.id, name, seed })
-      .select('id,name,seed,world_tick,paused,simulation_speed,state_version,created_at,updated_at')
-      .single();
+    const initialState = createInitialState(seed);
+    const { data, error } = await auth.client.rpc('create_save_with_snapshot', {
+      p_name: name,
+      p_seed: seed,
+      p_state: initialState,
+      p_state_hash: stateFingerprint(initialState)
+    });
     if (error) return send(res, 400, { error: error.message });
-    send(res, 201, { save: data });
+    send(res, 201, { save: data, snapshotCreated: true });
     return;
   }
 
@@ -140,10 +144,18 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
     if (!orderType || !body.payload || typeof body.payload !== 'object' || Array.isArray(body.payload)) {
       return send(res, 400, { error: 'orderType and an object payload are required' });
     }
+    const { data: targetSave, error: saveError } = await auth.client
+      .from('saves').select('world_tick').eq('id', orderMatch[1]).maybeSingle();
+    if (saveError) return send(res, 400, { error: saveError.message });
+    if (!targetSave) return send(res, 404, { error: 'Save not found' });
+    const requestedTick = Number.isSafeInteger(body.worldTick) ? Number(body.worldTick) : targetSave.world_tick;
+    if (requestedTick !== targetSave.world_tick) {
+      return send(res, 409, { error: 'Order is based on a stale world tick', currentWorldTick: targetSave.world_tick });
+    }
     const { data, error } = await auth.client.from('player_orders').insert({
       save_id: orderMatch[1],
       issued_by: auth.user.id,
-      world_tick: Number.isSafeInteger(body.worldTick) ? Number(body.worldTick) : 0,
+      world_tick: requestedTick,
       order_type: orderType,
       payload: body.payload
     }).select('id,save_id,world_tick,order_type,payload,status,created_at').single();
