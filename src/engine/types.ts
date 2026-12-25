@@ -1,22 +1,6 @@
+import type { CurrencyPurse, ItemInventory, ItemMarket } from '../economy/catalog';
+
 export type EvidenceClass = 'OFFICIAL' | 'VERIFIED_COMMUNITY' | 'COMMUNITY_REPORT' | 'UNCONFIRMED';
-
-export type Mineral =
-  | 'coal'
-  | 'copper'
-  | 'iron'
-  | 'gold'
-  | 'lapis'
-  | 'redstone'
-  | 'diamond'
-  | 'emerald'
-  | 'ancientDebris';
-
-export const MINERALS: Mineral[] = [
-  'coal', 'copper', 'iron', 'gold', 'lapis', 'redstone', 'diamond', 'emerald', 'ancientDebris'
-];
-
-export type MineralInventory = Record<Mineral, number>;
-export type MineralMarket = Record<Mineral, number>;
 
 export interface GameEvent {
   id: string;
@@ -32,9 +16,12 @@ export interface GameState {
   stability: number;
   /** Internal sentiment index. The UI presents qualitative bands, not a numeric meter. */
   publicTrust: number;
-  minerals: MineralInventory;
-  marketPrices: MineralMarket;
-  previousMarketPrices: MineralMarket;
+  /** Tradable goods, valued at current item market quotes. */
+  goodsInventory: ItemInventory;
+  /** Physical money, valued at fixed face denominations. */
+  currencyPurse: CurrencyPurse;
+  itemMarketPrices: ItemMarket;
+  previousItemMarketPrices: ItemMarket;
   events: GameEvent[];
 }
 
