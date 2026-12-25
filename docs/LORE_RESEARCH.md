@@ -1,108 +1,141 @@
 # Lore research register
 
+Research snapshot: 2026-12-25. This document distinguishes creator-published evidence from community-maintained indexes and recaps. It is a working research register, not a claim that every entry has been verified scene by scene.
+
 ## Project scope and source policy
 
-The game is based on **Unstable Universe**, the creator-led, staged Minecraft story series, not the public Unstable SMP server. The official FAQ distinguishes the private creator series from the public server and identifies Parrot, Spoke, Wemmbu and FlameFrags as its creators. The official hub also presents creator pages, side characters and selected factions.
+The game is based on the creator-led **Unstable Universe** story series. Keep it distinct from information about the public Unstable SMP server.
+
+Important source correction: the public-server FAQ is primarily about the public server. It says hardcore rules apply only in the scripted Unstable Universe videos, but it does not establish that the creator series was filmed on a private or invite-only server. Do not cite that FAQ as the source for creator-series plot facts or for a private-server claim.
+
+The official E001 creator video description describes Unstable Universe as a staged Minecraft server and names Spoke, Wemmbu, FlameFrags and ParrotX2. The official Unstable Universe hub independently lists side characters and selected factions. Creator videos remain the primary source for plot, dialogue, chronology and relationships.
 
 Sources:
-- Official FAQ: https://www.unstablesmp.net/faq/
-- Official creator hub: https://unstable-universe.com/
-- Episode index / fan notes: https://that1guy005.github.io/Unstable-Wiki/episodes/
-- Character index / fan notes: https://that1guy005.github.io/Unstable-Wiki/characters/
-- Faction index / fan notes: https://that1guy005.github.io/Unstable-Wiki/factions/
-- Timeline / fan notes: https://that1guy005.github.io/Unstable-Wiki/explore/timeline/
+- E001 creator video: https://www.youtube.com/watch?v=wG9dbWNsems
+- Official Unstable Universe hub: https://unstable-universe.com/
+- Public-server FAQ (use only for public-server facts and its distinction from scripted videos): https://www.unstablesmp.net/faq/
+- Community episode index and recaps: https://that1guy005.github.io/Unstable-Wiki/episodes/
+- Community character index: https://that1guy005.github.io/Unstable-Wiki/characters/
+- Community faction index: https://that1guy005.github.io/Unstable-Wiki/factions/
+- Community timeline: https://that1guy005.github.io/Unstable-Wiki/explore/timeline/
 - Unofficial episode and relationship archive: https://unstablearchive.com/
 
-Creator videos are primary evidence. Official video descriptions and metadata are useful primary-source metadata, but they are not substitutes for reviewing the actual story. Fan wikis and indexes are discovery aids only. Every imported fact must retain a source URL, evidence class, confidence, episode/date scope, and disclosure condition.
+Fan indexes are discovery tools, not unquestionable canon. Preserve the source URL, evidence class, confidence, episode/POV scope and disclosure condition for every imported claim. Never turn an editorial label or a fan theory into an objective character trait.
 
-## Research snapshot — 2026-12-25
+## Opening campaign: Exploit Arc
 
-### Series structure
-- The official FAQ says Unstable Universe is a staged creator-led video series filmed on a private, invite-only server, distinct from the public Unstable SMP server.
-- The official hub identifies the four central creators: Parrot, Spoke, Wemmbu and FlameFrags.
-- The fan-maintained Unstable Universe Notes index lists 161 story episodes and 16 side videos, with episode 1 dated 2024-04-21. Its episode grouping is useful as a working index, not definitive canon.
-- The Unstable Archive provides an alternate episode/arc index and character relationship browser. It explicitly identifies itself as an unofficial fan site.
-- The two fan indexes should be compared rather than silently merged: arc grouping and character association can differ.
+### E001 — proposed campaign start
 
-### Opening campaign: Exploit Arc
-- Proposed start: Episode 1, **How to Destroy the Unstable SMP**, Spoke POV, 2024-04-21.
-- The fan index groups episodes 1, 4 and 11 under the Exploit Arc; the Archive also lists a three-episode Exploit Arc.
-- Episode 1's fan recap introduces Spoke and JamatoP as collaborators, describes their discovery of hidden historical anomalies, and records a disagreement as Spoke's ambitions grow. It also says Wemmbu becomes suspicious.
-- Episode 4 and Episode 11 are later story checkpoints involving Spoke, Mapicc, the return of previously hidden wealth, and the first indications of a concealed organization.
-- These plot details are secondary-source reports pending direct review of creator videos. Do not treat every recap detail as verified canon.
+- Creator video: **How to Destroy the Unstable SMP**.
+- POV: Spoke.
+- Creator video metadata gives the publication date as 21 April 2024.
+- The creator's description calls this an episode of the greater Unstable Universe and describes the series as staged Minecraft storytelling.
+- The community episode index classifies E001 as the opening of the Exploit Arc.
 
-### Character coverage
-- Unstable Universe Notes currently provides individual notes for 57 characters.
-- Its index identifies major story roles, first appearances and episode counts, but labels such as “antagonist,” “deuteragonist” and personality interpretations are editorial classifications, not necessarily creator-authored facts.
-- The Unstable Archive's relationship browser reports 575 friends/allies for the selected POV context; this is a dynamically presented relationship index, not a verified count of unique canon characters.
-- Core creator POVs: SpokeIsHere, Wemmbu, ParrotX2 and FlameFrags.
-- Early supporting characters to investigate first: JamatoP, Mapicc, PrinceZam, Roshambogames, TheRealSquiddo, Derapchu, Fantst, JumperWho, Eggchan, Wifies, ClownPierce and MinuteTech.
-- Ashswag must be treated as a spoiler-gated character fact: his later importance and concealed affiliation must not be visible to a player starting at Episode 1.
+The title, creator attribution, publication date and creator-provided series description are primary-source metadata. The arc classification is currently community-reported.
 
-### Faction coverage
-- The fan faction index currently lists 18 organizations: Bounty Assassin Team, Capitol City Police Force, Cindercrest, District 13, JumperWho's Spies, Kingdom of the Caves, LAW, Nether Kingdom, NULL, Pirates, Soul Keepers, Spoke Galactic Empire, The Avengers, The Invisible Mafia, The Warriors, Treasure Hunters, Vanguard and Wraiths.
-- This is a season-spanning index. These organizations must not all exist at the opening date.
-- For each faction, research must establish first appearance, founding/formation, leadership, membership changes, goals, territory or institutional base, status changes, and the episode that reveals each fact.
-- The official hub independently surfaces selected later organizations, including NULL, Cindercrest and LAW, but does not provide a complete historical register.
+### E001 plot notes — provisional
 
-### Timeline and places
-- The fan timeline currently records named events including the Destruction of the Wonders, Spoke's Scavenger Hunt and Chunk Ban, Imprisonment in Proton, and Fall of the Invisible Mafia.
-- The character index links named places including Spawn, The Wonders, Roshambo's Civilization, Zam Empire, Proton, Far Lands, Nether Kingdom, The Underworld and The End Civilization.
-- Place names are not enough to establish coordinates, borders, ownership or economic output. Those require episode evidence. Until then, the map should use an explicitly schematic topology rather than invented geographic precision.
+The community recap reports an early Spoke/JamatoP collaboration, Wemmbu becoming suspicious, and the destruction of The Wonders. These are useful research leads, but the recap is not a substitute for checking the creator video. Keep these plot details marked `COMMUNITY_REPORT` until reviewed against the episode itself.
+
+### Opening POV structure
+
+The community episode archive lists E001 as Spoke's POV, E002 as ParrotX2's POV and E003 as Wemmbu's POV. Treat this as a multi-POV opening cluster rather than assuming that a single creator's upload order captures every character's knowledge or the full in-world chronology. Exact scene order and simultaneity require primary-source review.
+
+### Later Exploit Arc checkpoints
+
+The community arc index groups E001, E004 and E011 under the Exploit Arc. E011, **I Bankrupted Minecraft's Richest Civilization**, is dated 19 July 2024 in the community index.
+
+The E011 community recap reports Ashswag's importance and the first visible emergence of the Invisible Mafia in that episode. The exact character role, motives and preceding hidden relationships remain community-reported until creator-video review. Ashswag's later importance must be spoiler-gated from an E001 start.
+
+## Later historical framework
+
+The community index lists the Invisible Mafia Arc across E016–E027 and describes its conclusion as the Mafia's downfall. This is a useful future milestone for conditional simulation design, not a required outcome. The simulation must permit survival, reform, fragmentation, succession or other outcomes when the initial conditions change.
+
+The episode index also lists later arcs and story developments involving civilizations, political organizations, prisons, dimensions, elections, missing players and conflicts. This list is a research roadmap, not proof that all those entities existed at the E001 start.
+
+## Character research queue
+
+Initial characters to investigate in creator-video order:
+- Core creator POVs: Spoke, Wemmbu, ParrotX2 and FlameFrags.
+- Early supporting characters: JamatoP, Mapicc, PrinceZam, Roshambogames, TheRealSquiddo, Derapchu, Fantst and JumperWho.
+- Later spoiler-gated character research: Ashswag, Eggchan, Wifies, ClownPierce, MinuteTech and others identified by the episode index.
+
+Do not infer personality from a role label. Each character dossier needs separately sourced evidence for:
+- first appearance and POV;
+- publicly known identity and affiliations at each episode;
+- goals and demonstrated motivations;
+- relationships, with direction and time range;
+- knowledge of secrets;
+- leadership or membership changes;
+- status changes, with evidence and episode scope.
+
+## Faction research queue
+
+The community faction index lists organizations including the Bounty Assassin Team, Capitol City Police Force, Cindercrest, District 13, JumperWho's Spies, Kingdom of the Caves, LAW, Nether Kingdom, NULL, Pirates, Soul Keepers, Spoke Galactic Empire, The Avengers, The Invisible Mafia, The Warriors, Treasure Hunters, Vanguard and Wraiths.
+
+This is a season-spanning index. Do not instantiate all listed factions at E001. For every organization, establish the first supported appearance, formation, leader, membership, objectives, institutional base, territorial claims, alliances, rivalries and dissolution/status changes. Record unknown dates as unknown.
+
+## Locations and map policy
+
+Community indexes name places including Spawn, The Wonders, Roshambo's Civilization, Zam Empire, Proton, Far Lands, Nether Kingdom, The Underworld and The End Civilization. Names alone do not establish coordinates, borders, ownership or economic output.
+
+Until creator evidence supports exact spatial relationships, use a clearly labelled schematic map with named nodes and only sourced adjacency/route relationships. Do not fabricate precise coordinates or borders.
 
 ## Evidence vocabulary
-- `OFFICIAL_PRIMARY`: creator video, official creator publication, official series hub or official FAQ.
-- `COMMUNITY_CORROBORATED`: independently supported by multiple community records, still not a substitute for primary evidence.
+
+- `OFFICIAL`: creator video, official creator publication, official series hub or official FAQ for facts within that source's scope.
+- `VERIFIED_COMMUNITY`: a community claim corroborated by multiple independent records; still not equivalent to creator-primary evidence.
 - `COMMUNITY_REPORT`: one fan index, recap or community account.
 - `UNCONFIRMED`: uncertain, disputed or insufficiently sourced.
-- `SIMULATION_ASSUMPTION`: invented rule or initial condition used only by the alternate-history engine; never presented as canon.
+- `SIMULATION_ASSUMPTION`: a rule or initial condition invented for gameplay; never presented as canon.
 
 ## Initial evidence register
 
 | Key | Claim | Evidence | Status |
 |---|---|---|---|
-| `universe.private-series` | Unstable Universe is a staged creator-led series on a private server, distinct from the public server | Official FAQ | OFFICIAL_PRIMARY |
-| `universe.core-creators` | The four central creators are Parrot, Spoke, Wemmbu and FlameFrags | Official FAQ and official hub | OFFICIAL_PRIMARY |
-| `series.episode-index` | A fan-maintained index currently lists 161 story episodes and 16 side videos | Unstable Universe Notes | COMMUNITY_REPORT |
-| `exploit-arc.e001` | E001 is the proposed start, Spoke POV, dated 2024-04-21 | Fan episode index; creator video metadata confirms title, creator and publication date | COMMUNITY_CORROBORATED |
-| `exploit-arc.jamato-partnership` | Spoke and JamatoP collaborate early, then diverge over the direction of their project | E001 fan recap | COMMUNITY_REPORT |
-| `exploit-arc.wemmbu-suspicion` | Wemmbu becomes suspicious of Spoke during the opening episode | E001 fan recap | COMMUNITY_REPORT |
-| `exploit-arc.ashswag-reveal` | Ashswag's major concealed role is revealed later in the season | E011 and character fan notes | COMMUNITY_REPORT |
-| `factions.index-18` | The current fan faction index lists 18 named organizations | Faction index | COMMUNITY_REPORT |
-| `characters.index-57` | The current fan character index contains 57 individual character notes | Character index | COMMUNITY_REPORT |
+| `universe.creator-series-description` | E001's creator description calls Unstable Universe a staged Minecraft server/story series and names Spoke, Wemmbu, FlameFrags and ParrotX2 | Creator video description | OFFICIAL |
+| `universe.public-server-distinction` | The public-server FAQ says hardcore rules apply only in scripted Unstable Universe videos | Official public-server FAQ | OFFICIAL |
+| `exploit-arc.e001-metadata` | E001 is titled *How to Destroy the Unstable SMP*, by Spoke, published 21 April 2024 | Creator video metadata | OFFICIAL |
+| `exploit-arc.e001-classification` | The community episode index classifies E001 as the Exploit Arc opener | Community arc index | COMMUNITY_REPORT |
+| `exploit-arc.e001-plot` | Spoke/JamatoP collaboration, Wemmbu's suspicion and The Wonders event are reported in the E001 recap | Community episode recap | COMMUNITY_REPORT |
+| `exploit-arc.e011-ashswag` | E011 recap reports Ashswag's important role and the first visible emergence of the Invisible Mafia | Community episode recap | COMMUNITY_REPORT |
+| `invisible-mafia.arc-fall` | Community arc index describes E016–E027 as ending in the Mafia's downfall | Community arc index | COMMUNITY_REPORT |
 
 ## Gameplay disclosure rule
-At the E001 start, the player should only see facts publicly knowable at that point. Later revelations may exist in the internal canon registry but remain hidden until their disclosure event. Character knowledge must be modeled separately from objective world truth. A character can know a secret without the player or other characters knowing it.
+
+At the E001 start, the player should only see facts publicly knowable at that point. Later facts may exist in the immutable internal canon registry but remain hidden until their disclosure condition. Character knowledge must be modeled separately from objective world truth: one character may know a secret while the player and other characters do not.
+
+A simulated death, survival, defection, alliance, betrayal, government or territorial change belongs only to a save's alternate timeline. It must never modify the canon registry.
 
 ## Canon data requirements
+
 Every fact should store:
 - stable fact ID and entity IDs;
 - concise claim and structured fields;
 - source URL, source type, episode number and POV;
-- evidence class, confidence, and review status;
+- evidence class, confidence and review status;
 - in-world valid-from / valid-to interval where known;
 - first public disclosure episode;
 - character-specific knowledge and who knows it;
 - whether the fact is safe to show at the current campaign date;
 - notes about contradictions or competing interpretations.
 
-Keep canon records immutable and separate from alternate-history simulation state. Branch decisions may change simulation outcomes, never the canonical record.
+Keep canon records immutable and separate from alternate-history simulation state.
 
-## Current blocker — primary-source verification
-The official creator videos can be identified and their metadata/descriptions can be retrieved, but the available research interface has not exposed complete video transcripts or a reliable scene-by-scene primary-source transcript. The detailed opening-arc character motivations, conversations, hidden affiliations, exact faction membership dates, and location ownership therefore cannot yet be promoted from community reports to verified canon.
+## Current research blocker
 
-### Resolution options
-1. Provide creator-provided transcripts/subtitles or timestamped notes for the episodes being verified; or
-2. Enable a reliable transcript extraction/review workflow for the official videos, then have each episode checked against the fan index; or
-3. Continue building a provisional dataset with all fan-derived records visibly marked `COMMUNITY_REPORT`, and defer any canon-sensitive gameplay or spoiler unlocks until reviewed.
+The available research tools expose creator video metadata/descriptions and community recaps, but not a dependable complete transcript or scene-by-scene review of every creator episode. Detailed motivations, dialogue, hidden affiliations, exact membership dates and territorial ownership therefore cannot be promoted from fan recaps to verified canon yet.
 
-Do not silently promote community recaps to canon. The provisional dataset can support schema and prototype work, but a lore-accurate campaign must keep uncertain facts flagged.
+Continue with provisional records clearly marked `COMMUNITY_REPORT`. Do not build spoiler-sensitive character behaviour on unverified assumptions. Primary-source review should be done episode by episode before those records become high-confidence canon.
 
-## Next research tasks once the blocker is resolved
-1. Review the opening episodes in chronological order, starting with E001, E002, E003, E004 and E005.
-2. Build the complete episode-by-episode event timeline with POV and source URL.
-3. Record character dossiers and first-appearance/disclosure rules.
-4. Map all faction formation, leadership and membership changes.
-5. Document places, territorial claims and economic facts only where episode evidence supports them.
-6. Reconcile disagreements between the two fan indexes and creator sources.
-7. Export structured JSON/CSV for import into the canonical database.
+## Next research tasks
+
+1. Review E001, E002 and E003 from their creator POVs and separate each character's knowledge.
+2. Review E004 and E011 to complete the Exploit Arc's key events and identify the first supported Mafia facts.
+3. Build the episode-by-episode event timeline with POV and creator source URL.
+4. Build character dossiers with evidence-backed traits and time-bounded relationships.
+5. Record faction formation, leadership, membership and status changes.
+6. Document locations and territorial relationships only where creator evidence supports them.
+7. Reconcile community-index disagreements against creator videos.
+8. Export structured, source-linked records for the immutable canon registry.
