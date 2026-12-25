@@ -278,3 +278,34 @@ create policy "authenticated read characters" on public.characters for select to
 create policy "authenticated read factions" on public.factions for select to authenticated using (true);
 create policy "authenticated read territories" on public.territories for select to authenticated using (true);
 create policy "authenticated read item catalog" on public.item_catalog for select to authenticated using (true);
+
+
+create or replace function public.create_save_with_snapshot(
+  p_name text,
+  p_seed bigint,
+  p_state jsonb,
+  p_state_hash text
+)
+returns jsonb
+language plpgsql
+security invoker
+set search_path = public
+as $$
+declare
+  created_save public.saves;
+begin
+  if auth.uid() is null then
+    raise exception 'Authentication required';
+  end if;
+  insert into public.saves (owner_id, name, seed)
+  values (auth.uid(), p_name, p_seed)
+  returning * into created_save;
+
+  insert into public.world_snapshots (save_id, world_tick, state_version, state, state_hash)
+  values (created_save.id, 0, created_save.state_version, p_state, p_state_hash);
+
+  return to_jsonb(created_save);
+end;
+$$;
+
+grant execute on function public.create_save_with_snapshot(text, bigint, jsonb, text) to authenticated;
