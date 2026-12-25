@@ -5,8 +5,20 @@
 2. **Simulation save** — branch-specific state, orders, decisions, events and snapshots. Never writes back to canon.
 3. **Rules engine** — deterministic transitions with seeded randomness and invariant checks.
 4. **Presentation** — React UI; commands become typed orders.
-5. **Persistence (planned)** — Supabase Postgres with owner-scoped row-level security. Not configured yet.
-6. **AI adapter (planned)** — intent parser / narrative proposal interface. AI cannot directly mutate state.
+5. **Persistence foundation** — the initial Supabase migration, owner-scoped RLS policies and authenticated REST API routes are prepared. No Supabase project is configured, so no live persistence exists yet.
+6. **AI adapter (planned)** — provider-neutral intent parser / narrative proposal interface. AI cannot directly mutate state.
+
+## Current API boundary
+The Node.js API uses the caller's Supabase access token with the public anon key so database RLS remains active. It does not use a service-role key.
+
+Implemented route surface:
+- `GET /health`
+- `GET /api/saves`
+- `POST /api/saves` — calls `create_save_with_snapshot` so save metadata and the initial world snapshot are created atomically.
+- `GET /api/saves/:id`
+- `POST /api/saves/:id/orders` — rejects an order whose requested tick is stale, then records a pending order. A simulation worker does not yet execute it.
+
+The API and migration are scaffolding until a Supabase project is explicitly selected, configured and tested. The order pre-check and insert are separate requests; the final order-processing path still needs transactional validation and execution. The frontend is not yet wired to authenticated persistence.
 
 ## Economy model
 - Trade Points (TP) are the actual money unit, equivalent to euros or dollars.
@@ -33,7 +45,7 @@
 - Show a mineral inventory and fluctuating daily market quotes.
 
 ## Planned database boundaries
-`lore_sources`, `canon_facts`, `saves`, `world_snapshots`, `characters`, `character_states`, `factions`, `faction_memberships`, `relationships`, `territories`, `territory_control`, `resources`, `diplomacy_treaties`, `orders`, `events`, `market_quotes`.
+`lore_sources`, `canon_facts`, `saves`, `world_snapshots`, `characters`, `character_states`, `factions`, `faction_states`, `faction_memberships`, `relationships`, `territories`, `territory_control`, `item_catalog`, `item_inventory`, `market_quotes`, `player_orders`, `game_events`.
 
 ## Invariants
 - A simulation event must reference a save.
@@ -41,5 +53,6 @@
 - Hidden facts are not exposed before their disclosure condition.
 - Same seed + same ordered inputs = same state fingerprint.
 - Invalid orders do not partially mutate state.
-- Mineral market movements do not change resource inventory.
+- Market movements do not change inventory quantities.
 - Public trust remains a signed sentiment value; the UI presents descriptive bands.
+- Pending orders are not described as executed until a deterministic simulation worker validates and applies them.
