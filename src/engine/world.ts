@@ -8,6 +8,7 @@ export interface WorldCharacter extends AutonomousActor {
   sourceNote: string;
   personalityConfidence: 'PROVISIONAL_BASELINE' | 'RESEARCHED';
   influence: number;
+  personalStability: number;
   wealthTP: number;
 }
 
@@ -64,6 +65,7 @@ export function createOpeningWorld(seed = 20240421): WorldState {
     sourceRecordId: record.sourceRecordId,
     sourceNote: record.sourceNote,
     influence: 0,
+    personalStability: 50,
     wealthTP: 0
   }]));
   return {
@@ -138,11 +140,26 @@ export function advanceWorldAutonomy(world: WorldState): WorldState {
   const proposals = [...world.proposals];
   const events = [...world.events];
   const characters = { ...world.characters };
+  const factions = { ...world.factions };
 
   for (const decision of decisions) {
+    if (decision.action === 'CONSOLIDATE') {
+      const actor = characters[decision.actorId];
+      if (actor.factionId && factions[actor.factionId]) {
+        const faction = factions[actor.factionId];
+        factions[faction.id] = { ...faction, stability: Math.min(100, faction.stability + 1) };
+      } else {
+        characters[actor.id] = { ...actor, personalStability: Math.min(100, actor.personalStability + 1) };
+      }
+    }
     if (decision.action === 'EXPAND_INFLUENCE') {
       const actor = characters[decision.actorId];
-      characters[actor.id] = { ...actor, influence: actor.influence + 1 };
+      if (actor.factionId && factions[actor.factionId]) {
+        const faction = factions[actor.factionId];
+        factions[faction.id] = { ...faction, influence: faction.influence + 1 };
+      } else {
+        characters[actor.id] = { ...actor, influence: actor.influence + 1 };
+      }
     }
     if (decision.action === 'SEEK_ALLIANCE' && decision.targetId) {
       const exists = proposals.some(proposal =>
@@ -168,7 +185,7 @@ export function advanceWorldAutonomy(world: WorldState): WorldState {
     });
   }
 
-  return { ...world, tick, characters, proposals, decisions, events };
+  return { ...world, tick, characters, factions, proposals, decisions, events };
 }
 
 export function respondToDiplomaticProposal(
