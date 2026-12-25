@@ -30,17 +30,22 @@ export function campaignFingerprint(campaign: CampaignState): string {
     .map(actor => [
       actor.id, actor.factionId ?? '', actor.active, actor.influence, actor.personalStability,
       actor.personality.ambition, actor.personality.caution, actor.personality.sociability,
-      actor.personality.pragmatism, actor.personality.opportunism, actor.goals.join(',')
+      actor.personality.pragmatism, actor.personality.opportunism, actor.goals.join(','),
+      actor.personalStability, actor.wealthTP, actor.evidence, actor.sourceRecordId,
+      actor.personalityConfidence
     ].join(':')).join('|');
   const factions = Object.values(campaign.world.factions).sort((a, b) => a.id.localeCompare(b.id))
     .map(faction => [
       faction.id, faction.leaderCharacterId, faction.memberCharacterIds.join(','),
-      faction.influence, faction.stability, faction.status
+      faction.influence, faction.stability, faction.status, faction.objectives.join(',')
     ].join(':')).join('|');
   const relationships = Object.entries(campaign.world.relationships).sort(([a], [b]) => a.localeCompare(b))
     .map(([key, value]) => `${key}:${value}`).join('|');
   const proposals = campaign.world.proposals.map(proposal =>
     [proposal.id, proposal.kind, proposal.fromCharacterId, proposal.toCharacterId, proposal.createdTick, proposal.status].join(':')
+  ).join('|');
+  const decisions = campaign.world.decisions.map(decision =>
+    [decision.actorId, decision.action, decision.targetId ?? '', decision.reason, decision.tick].join(':')
   ).join('|');
   return [
     stateFingerprint(campaign.game),
@@ -51,6 +56,7 @@ export function campaignFingerprint(campaign: CampaignState): string {
     factions,
     relationships,
     proposals,
+    decisions,
     campaign.world.events.map(event => `${event.id}:${event.title}:${event.description}`).join('|')
   ].join('::');
 }
