@@ -14,7 +14,7 @@ export const openingCharacterSeeds: readonly CanonCharacterSeed[] = [
     id: 'spoke',
     displayName: 'Spoke',
     evidence: 'COMMUNITY_REPORT',
-    sourceRecordId: 'exploit-arc.e001',
+    sourceRecordId: 'exploit-arc.e001-pov',
     sourceNote: 'Listed as the Episode 1 POV in a fan-maintained recap; primary scene verification pending.',
     disclosedAtEpisode: 1
   },
@@ -22,7 +22,7 @@ export const openingCharacterSeeds: readonly CanonCharacterSeed[] = [
     id: 'jamatop',
     displayName: 'JamatoP',
     evidence: 'COMMUNITY_REPORT',
-    sourceRecordId: 'exploit-arc.e001',
+    sourceRecordId: 'exploit-arc.e001-plot',
     sourceNote: 'Reported as collaborating with Spoke in the opening episode; primary scene verification pending.',
     disclosedAtEpisode: 1
   },
@@ -30,7 +30,7 @@ export const openingCharacterSeeds: readonly CanonCharacterSeed[] = [
     id: 'wemmbu',
     displayName: 'Wemmbu',
     evidence: 'COMMUNITY_REPORT',
-    sourceRecordId: 'exploit-arc.e001',
+    sourceRecordId: 'exploit-arc.e001-plot',
     sourceNote: 'Reported as an observer suspicious of the opening events; primary scene verification pending.',
     disclosedAtEpisode: 1
   }
@@ -41,7 +41,7 @@ export const futureCharacterSeeds: readonly CanonCharacterSeed[] = [
     id: 'ashswag',
     displayName: 'Ashswag',
     evidence: 'COMMUNITY_REPORT',
-    sourceRecordId: 'exploit-arc.ashswag-role',
+    sourceRecordId: 'exploit-arc.e011-ashswag',
     sourceNote: 'A later faction role is reported by community recaps; do not reveal it at campaign start.',
     disclosedAtEpisode: 11
   }
