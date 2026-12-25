@@ -41,7 +41,8 @@ Available routes:
 - `GET /api/saves`
 - `POST /api/saves`
 - `GET /api/saves/:id`
-- `POST /api/saves/:id/orders` (records a pending order; does not execute it)
+- `POST /api/saves/:id/advance` (advances the deterministic campaign and atomically saves the new snapshot and event records)
+- `POST /api/saves/:id/orders` (records a pending order; does not execute it yet)
 
 ## Validate
 
