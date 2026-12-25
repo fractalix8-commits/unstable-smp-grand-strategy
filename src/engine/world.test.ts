@@ -25,10 +25,19 @@ describe('alternate-history world state', () => {
 
   it('records player acceptance or rejection of pending diplomacy', () => {
     let world = createOpeningWorld(2024);
+    const spoke = world.characters.spoke;
+    world = {
+      ...world,
+      characters: {
+        ...world.characters,
+        spoke: { ...spoke, personality: { ambition: 0, caution: 0, sociability: 100, pragmatism: 0, opportunism: 100 } }
+      }
+    };
     world = setRelationship(world, 'spoke', 'jamatop', 80);
     const withProposal = advanceWorldAutonomy(world);
-    const proposal = withProposal.proposals[0];
-    if (!proposal) return;
+    const proposal = withProposal.proposals.find(item => item.fromCharacterId === 'spoke');
+    expect(proposal).toBeDefined();
+    if (!proposal) throw new Error('Expected deterministic diplomatic proposal');
     const accepted = respondToDiplomaticProposal(withProposal, proposal.id, true);
     expect(accepted.proposals.find(item => item.id === proposal.id)?.status).toBe('accepted');
     expect(accepted.relationships[`${proposal.fromCharacterId}:${proposal.toCharacterId}`]).toBeGreaterThan(withProposal.relationships[`${proposal.fromCharacterId}:${proposal.toCharacterId}`] ?? 0);
