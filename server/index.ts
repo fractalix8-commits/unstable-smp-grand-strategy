@@ -1,7 +1,6 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { createInitialState } from '../src/engine/initialState.js';
-import { stateFingerprint } from '../src/engine/reducer.js';
+import { campaignFingerprint, createInitialCampaign } from '../src/engine/campaign.js';
 
 type ApiUser = { id: string };
 type AuthContext = { client: SupabaseClient; user: ApiUser };
@@ -105,12 +104,12 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
     const name = typeof body.name === 'string' ? body.name.trim().slice(0, 80) : '';
     const seed = Number.isSafeInteger(body.seed) ? Number(body.seed) : 20240421;
     if (!name) return send(res, 400, { error: 'A save name is required' });
-    const initialState = createInitialState(seed);
+    const initialState = createInitialCampaign(seed);
     const { data, error } = await auth.client.rpc('create_save_with_snapshot', {
       p_name: name,
       p_seed: seed,
       p_state: initialState,
-      p_state_hash: stateFingerprint(initialState)
+      p_state_hash: campaignFingerprint(initialState)
     });
     if (error) return send(res, 400, { error: error.message });
     send(res, 201, { save: data, snapshotCreated: true });
