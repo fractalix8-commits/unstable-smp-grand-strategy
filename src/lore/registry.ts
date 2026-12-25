@@ -58,3 +58,13 @@ export const factionRegistry: readonly FactionIndexRecord[] = [
   evidence: 'COMMUNITY_REPORT' as const,
   sourceUrl: factionSource
 }));
+
+export function getCharactersAvailableByEpisode(episode: number): CharacterIndexRecord[] {
+  return characterRegistry.filter(record =>
+    record.firstSeenEpisode !== null && record.firstSeenEpisode <= episode
+  );
+}
+
+export function getFactionsAvailableByEpisode(episode: number): FactionIndexRecord[] {
+  return factionRegistry.filter(record => record.firstSeenEpisode <= episode);
+}
