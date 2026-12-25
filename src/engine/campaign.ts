@@ -28,7 +28,7 @@ export function advanceCampaign(campaign: CampaignState, order: GameOrder = { ty
 export function campaignFingerprint(campaign: CampaignState): string {
   const characters = Object.values(campaign.world.characters).sort((a, b) => a.id.localeCompare(b.id))
     .map(actor => [
-      actor.id, actor.factionId ?? '', actor.active, actor.influence, actor.personalStability,
+      actor.id, actor.factionId ?? '', actor.active, actor.influence,
       actor.personality.ambition, actor.personality.caution, actor.personality.sociability,
       actor.personality.pragmatism, actor.personality.opportunism, actor.goals.join(','),
       actor.personalStability, actor.wealthTP, actor.evidence, actor.sourceRecordId,
