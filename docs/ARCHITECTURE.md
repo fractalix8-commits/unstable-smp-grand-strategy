@@ -24,6 +24,14 @@
 - Zero is neutral; positive sentiment represents normal-to-supportive public opinion.
 - The interface uses qualitative labels and a centered sentiment indicator rather than exposing numeric bounds.
 
+## Autonomous actor foundation
+- Opening roster currently contains Spoke, JamatoP and Wemmbu as community-reported references, with primary scene verification still pending.
+- Canon evidence and simulated personality are separate. Actors start with a neutral provisional simulation baseline; this is not presented as canonical personality.
+- Each actor makes a deterministic political/economic decision from traits and current world conditions.
+- Current abstract actions: consolidate, seek alliance, expand influence, propose trade and wait.
+- Alliance proposals remain pending until accepted or rejected; the engine does not force an outcome.
+- The starting faction list is empty because a confirmed opening-episode organization has not yet been established in the current evidence set. Factions can be created from existing characters.
+
 ## First vertical slice
 - Load a new save at the opening of the Exploit Arc.
 - Display only facts knowable at that point.
