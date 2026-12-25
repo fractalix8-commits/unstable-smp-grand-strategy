@@ -7,7 +7,7 @@ Snapshot: 2026-12-25. This plan records observed integration state; it does not 
 | Integration | Observed state | Decision |
 |---|---|---|
 | GitHub | Connected to `fractalix8-commits/unstable-smp-grand-strategy`; read/write access | Continue in short-lived branches and validate through pull-request CI |
-| GitHub Actions | Main commit `6099055` passed tests but failed the production build: TypeScript reports a nullable first-appearance comparison in `src/lore/registry.ts` | Fix the null narrowing and require both tests and build to pass |
+| GitHub Actions | Main commit `6eaf05b` passed CI run #83 after the registry typing correction; this branch adds source-provenance tests that still require PR verification | Re-check the latest run before merging |
 | Supabase | Connector responds; no projects are visible to the connected account. Migration and API code are prepared, but not connected to a live project | Do not create a project or apply the migration until the owner approves the target and any cost |
 | Render | Workspace is visible; no projects, services or Postgres instances were found | No service or paid infrastructure created |
 | Figma | Connected account is visible, but its team seat is View | Inspect only; request an Editor seat before attempting design writes |
@@ -62,7 +62,7 @@ Snapshot: 2026-12-25. This plan records observed integration state; it does not 
 
 ## CI findings
 
-The latest main run `#82` passed all 31 tests but failed `npm run build` because TypeScript could not prove that a nullable `firstSeenEpisode` value was non-null inside the character registry filter. The fix is to destructure the value in the filter callback so the null check narrows the local variable. No production build is currently verified green on this head.
+Main commit `6099055` passed its unit tests but failed the production build because a faction first-appearance value was typed as nullable. Main commit `6eaf05b` corrected the faction registry type and passed CI run #83. This branch retains the stricter null-safe character filtering and adds source-provenance and roster-reference tests; its own PR checks must pass before merge.
 
 ## Product invariants
 
@@ -147,7 +147,7 @@ The latest main run `#82` passed all 31 tests but failed `npm run build` because
 
 ## Immediate next work
 
-1. Fix the registry nullability build error and add source-provenance tests.
+1. Merge the lore-source correction and roster integrity tests.
 2. Connect the episode-gated registry to the campaign's actual episode clock.
 3. Connect the frontend to the authenticated save/load/advance API after Supabase approval.
 4. Add transactional player-order validation/execution.
