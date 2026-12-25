@@ -190,6 +190,44 @@ create table if not exists public.game_events (
   created_at timestamptz not null default now()
 );
 
+
+insert into public.item_catalog (item_id, display_name, category, base_market_value_tp, currency_denomination_tp)
+values
+  ('coal','Coal','currency',1,1),
+  ('diamond','Diamond','currency',34,100),
+  ('copper_ingot','Copper Ingot','mineral',3,null),
+  ('iron_ingot','Iron Ingot','mineral',8,null),
+  ('gold_ingot','Gold Ingot','mineral',16,null),
+  ('lapis_lazuli','Lapis Lazuli','mineral',5,null),
+  ('redstone','Redstone Dust','mineral',4,null),
+  ('emerald','Emerald','mineral',22,null),
+  ('ancient_debris','Ancient Debris','mineral',55,null),
+  ('netherite_ingot','Netherite Ingot','mineral',220,null),
+  ('raw_iron','Raw Iron','mineral',6,null),
+  ('raw_gold','Raw Gold','mineral',12,null),
+  ('raw_copper','Raw Copper','mineral',2,null),
+  ('oak_log','Oak Log','building',2,null),
+  ('stone','Stone','building',1,null),
+  ('cobblestone','Cobblestone','building',1,null),
+  ('dirt','Dirt','building',1,null),
+  ('glass','Glass','building',2,null),
+  ('obsidian','Obsidian','building',7,null),
+  ('sand','Sand','building',1,null),
+  ('wheat','Wheat','food',2,null),
+  ('bread','Bread','food',3,null),
+  ('cooked_beef','Cooked Beef','food',5,null),
+  ('golden_carrot','Golden Carrot','food',9,null),
+  ('elytra','Elytra','equipment',180,null),
+  ('shulker_box','Shulker Box','utility',90,null),
+  ('totem_of_undying','Totem of Undying','equipment',75,null),
+  ('enchanted_golden_apple','Enchanted Golden Apple','food',250,null),
+  ('book','Book','misc',3,null),
+  ('paper','Paper','misc',1,null),
+  ('gunpowder','Gunpowder','misc',6,null),
+  ('ender_pearl','Ender Pearl','misc',12,null),
+  ('blaze_rod','Blaze Rod','misc',8,null)
+on conflict (item_id) do nothing;
+
 create index if not exists game_events_save_tick_idx on public.game_events(save_id, world_tick desc);
 create index if not exists market_quotes_save_tick_idx on public.market_quotes(save_id, world_tick desc);
 create index if not exists orders_save_status_idx on public.player_orders(save_id, status);
