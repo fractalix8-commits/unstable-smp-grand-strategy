@@ -4,17 +4,19 @@
     "lib": [
       "ES2022"
     ],
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
     "strict": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "esModuleInterop": true,
+    "allowImportingTsExtensions": true,
     "types": [
       "node"
     ]
   },
   "include": [
-    "server/**/*.ts"
+    "server/**/*.ts",
+    "src/engine/**/*.ts",
+    "src/economy/**/*.ts"
   ]
 }
