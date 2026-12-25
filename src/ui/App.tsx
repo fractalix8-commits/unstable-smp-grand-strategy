@@ -4,7 +4,7 @@ import { calculateNetWorthTP, valueCurrency, valueGoods } from '../economy/valua
 import { createInitialState } from '../engine/initialState';
 import { getItemPriceChange, getPublicTrustLabel, getStabilityLabel, reduceGame } from '../engine/reducer';
 import { getDisclosedLore } from '../lore/records';
-import { advanceWorldAutonomy, createOpeningWorld } from '../engine/world';
+import { advanceWorldAutonomy, createOpeningWorld, respondToDiplomaticProposal } from '../engine/world';
 
 export default function App() {
   const [state, setState] = useState(() => createInitialState());
@@ -59,6 +59,7 @@ export default function App() {
         </div>)}
         {world.proposals.filter(p => p.status === 'pending').map(proposal => <div className="lore" key={proposal.id}>
           <span className="tag">PENDING DIPLOMACY</span><p>{world.characters[proposal.fromCharacterId]?.displayName} proposes an alliance with {world.characters[proposal.toCharacterId]?.displayName}.</p><small>Waiting for a response · Day {proposal.createdTick + 1}</small>
+          <div className="proposal-actions"><button onClick={() => setWorld(w => respondToDiplomaticProposal(w, proposal.id, true))}>Accept</button><button onClick={() => setWorld(w => respondToDiplomaticProposal(w, proposal.id, false))}>Reject</button></div>
         </div>)}
       </article>
     </section>
