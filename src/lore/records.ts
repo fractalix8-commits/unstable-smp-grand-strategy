@@ -1,15 +1,69 @@
 import type { EvidenceClass } from '../engine/types';
+
+export type LoreConfidence = 'HIGH' | 'MEDIUM' | 'LOW';
+
 export interface LoreRecord {
-  id: string; claim: string; evidence: EvidenceClass; sourceLabel: string; disclosedAtEpisode: number;
+  id: string;
+  claim: string;
+  evidence: EvidenceClass;
+  confidence: LoreConfidence;
+  sourceLabel: string;
+  sourceUrl: string;
+  disclosedAtEpisode: number;
 }
+
+/**
+ * This is a deliberately small, source-linked opening dataset.
+ * Community recaps remain visibly provisional until reviewed against creator videos.
+ */
 export const loreRecords: LoreRecord[] = [
-  { id: 'universe.private-series', claim: 'The Unstable Universe is a creator-led series distinct from the public Unstable SMP server.',
-    evidence: 'OFFICIAL', sourceLabel: 'Official Unstable SMP FAQ', disclosedAtEpisode: 1 },
-  { id: 'exploit-arc.e001', claim: 'Episode 1 is the proposed opening point of the Exploit Arc.',
-    evidence: 'COMMUNITY_REPORT', sourceLabel: 'Fan-maintained episode recap/index; primary verification pending', disclosedAtEpisode: 1 },
-  { id: 'exploit-arc.ashswag-role', claim: 'Ashswag has a later-revealed faction role.',
-    evidence: 'COMMUNITY_REPORT', sourceLabel: 'Fan-maintained episode recap; primary verification pending', disclosedAtEpisode: 11 }
+  {
+    id: 'exploit-arc.e001-metadata',
+    claim: 'The opening creator video is titled "How to Destroy the Unstable SMP", is presented by Spoke, and was published on 21 April 2024.',
+    evidence: 'OFFICIAL',
+    confidence: 'HIGH',
+    sourceLabel: 'Spoke — original E001 video and creator description',
+    sourceUrl: 'https://www.youtube.com/watch?v=wG9dbWNsems',
+    disclosedAtEpisode: 1
+  },
+  {
+    id: 'exploit-arc.e001-pov',
+    claim: 'The community episode index identifies Spoke as the point-of-view creator for E001.',
+    evidence: 'COMMUNITY_REPORT',
+    confidence: 'MEDIUM',
+    sourceLabel: 'Unstable Universe Notes — E001 recap (POV index)',
+    sourceUrl: 'https://that1guy005.github.io/Unstable-Wiki/episodes/season-1/001-how-to-destroy-the-unstable-smp/',
+    disclosedAtEpisode: 1
+  },
+  {
+    id: 'exploit-arc.e001-classification',
+    claim: 'The community episode index classifies E001 as the opening episode of the Exploit Arc.',
+    evidence: 'COMMUNITY_REPORT',
+    confidence: 'MEDIUM',
+    sourceLabel: 'Unstable Universe Notes — Exploit Arc index',
+    sourceUrl: 'https://that1guy005.github.io/Unstable-Wiki/arcs/exploit-arc/',
+    disclosedAtEpisode: 1
+  },
+  {
+    id: 'exploit-arc.e001-plot',
+    claim: 'The community recap reports an early Spoke and JamatoP collaboration, Wemmbu becoming suspicious, and the destruction of The Wonders. Scene-level primary verification remains pending.',
+    evidence: 'COMMUNITY_REPORT',
+    confidence: 'LOW',
+    sourceLabel: 'Unstable Universe Notes — E001 recap (provisional)',
+    sourceUrl: 'https://that1guy005.github.io/Unstable-Wiki/episodes/season-1/001-how-to-destroy-the-unstable-smp/',
+    disclosedAtEpisode: 1
+  },
+  {
+    id: 'exploit-arc.e011-ashswag',
+    claim: 'The E011 community recap reports Ashswag's important role and the first visible emergence of the Invisible Mafia in that episode. Primary review is pending.',
+    evidence: 'COMMUNITY_REPORT',
+    confidence: 'LOW',
+    sourceLabel: 'Unstable Universe Notes — E011 recap (spoiler-gated, provisional)',
+    sourceUrl: 'https://that1guy005.github.io/Unstable-Wiki/episodes/season-1/011-i-bankrupted-minecrafts-richest-civilization/',
+    disclosedAtEpisode: 11
+  }
 ];
-export function getDisclosedLore(episode: number) {
+
+export function getDisclosedLore(episode: number): LoreRecord[] {
   return loreRecords.filter(record => record.disclosedAtEpisode <= episode);
 }
