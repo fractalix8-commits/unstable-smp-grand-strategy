@@ -8,7 +8,7 @@ A lore-aware grand-strategy sandbox beginning at the Exploit Arc opening. Canoni
 - Deterministic day advancement, signed public sentiment and universal item market.
 - Provisional opening character roster (Spoke, JamatoP, Wemmbu) with source-confidence labels; no unverified starting faction is fabricated.
 - Autonomous political decision primitives, pending alliance proposals, player accept/reject controls and faction creation validation.
-- Data-driven universal item catalog with TP market valuation, fixed currency denominations and deterministic repricing.
+- Data-driven universal item catalog with TP market valuation, fixed currency denominations, deterministic repricing and tested goods-for-currency trades with exact change.
 - Initial Supabase schema with save-scoped RLS, canonical lore tables, snapshots, events, orders, character/faction state, territory control and item markets.
 - Authenticated REST API routes for health, save listing/creation/loading and pending player orders.
 - Supabase and Render are **not configured or deployed**. The SQL migration is prepared but not applied.
