@@ -33,7 +33,24 @@ export const openingCharacterSeeds: readonly CanonCharacterSeed[] = [
     sourceRecordId: 'exploit-arc.e001',
     sourceNote: 'Reported as an observer suspicious of the opening events; primary scene verification pending.',
     disclosedAtEpisode: 1
-  }
+  },
+
+  {
+    id: 'jumperwho',
+    displayName: 'JumperWho',
+    evidence: 'COMMUNITY_REPORT',
+    sourceRecordId: 'community-character-index',
+    sourceNote: 'Listed with an Episode 1 debut in the community character index; primary verification pending.',
+    disclosedAtEpisode: 1
+  },
+  {
+    id: 'roshambogames',
+    displayName: 'Roshambogames',
+    evidence: 'COMMUNITY_REPORT',
+    sourceRecordId: 'community-character-index',
+    sourceNote: 'Listed with an Episode 1 debut in the community character index; primary verification pending.',
+    disclosedAtEpisode: 1
+  },
 ];
 
 export const futureCharacterSeeds: readonly CanonCharacterSeed[] = [
