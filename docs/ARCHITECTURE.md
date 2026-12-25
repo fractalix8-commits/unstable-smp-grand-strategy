@@ -9,12 +9,14 @@
 6. **AI adapter (planned)** — intent parser / narrative proposal interface. AI cannot directly mutate state.
 
 ## Economy model
-- The treasury is an inventory of Minecraft mineral resources, not a generic credits balance.
-- Initial resource categories: coal, copper, iron, gold, lapis lazuli, redstone, diamond, emerald and ancient debris.
-- Market quotes are expressed as indicative trade points per item. These points are a valuation unit, not money stored in the treasury.
-- Each daily tick updates market quotes deterministically from the save seed and previous quote. The opening example has diamonds quoted at 34 points, then 28 after the first market update.
-- Resource quantities and market quotes are separate: price movement does not create or destroy inventory.
-- Future trade orders will explicitly exchange resources; market valuation alone never silently changes holdings.
+- Trade Points (TP) are the actual money unit, equivalent to euros or dollars.
+- Currency is represented physically by designated item denominations: coal is 1 TP and diamond is 100 TP face value.
+- Currency purse and commodity stock are separate accounting roles. The same Minecraft item ID can appear as spendable currency or as a tradable good; its denomination never changes when its commodity quote moves.
+- Every registered item has a market value in TP per item. The starter catalogue is data-driven and intentionally expandable; it is not yet an exhaustive dump of every Minecraft item.
+- Goods are valued at current market quotes; currency is valued at fixed face denomination. Net worth is the sum of those two values.
+- Market quotes fluctuate deterministically by seed and tick. A diamond commodity quote can move from 34 TP to 28 TP while a diamond held as a currency note remains worth 100 TP.
+- Price movement never changes inventory quantities. Purchases, sales, taxes and production must explicitly mutate inventories through validated transactions.
+- Unknown item IDs are rejected until added to the catalog with a market value, preventing unpriced items from entering the economy.
 
 ## Public sentiment
 - Public trust is an internal signed sentiment index.
