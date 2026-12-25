@@ -11,7 +11,7 @@ export interface CharacterIndexRecord {
 export interface FactionIndexRecord {
   id: string;
   displayName: string;
-  firstSeenEpisode: number | null;
+  firstSeenEpisode: number;
   evidence: EvidenceClass;
   sourceUrl: string;
 }
@@ -60,11 +60,11 @@ export const factionRegistry: readonly FactionIndexRecord[] = [
 }));
 
 export function getCharactersAvailableByEpisode(episode: number): CharacterIndexRecord[] {
-  return characterRegistry.filter(record =>
-    record.firstSeenEpisode !== null && record.firstSeenEpisode <= episode
+  return characterRegistry.filter(({ firstSeenEpisode }) =>
+    firstSeenEpisode !== null && firstSeenEpisode <= episode
   );
 }
 
 export function getFactionsAvailableByEpisode(episode: number): FactionIndexRecord[] {
-  return factionRegistry.filter(record => record.firstSeenEpisode <= episode);
+  return factionRegistry.filter(({ firstSeenEpisode }) => firstSeenEpisode <= episode);
 }
