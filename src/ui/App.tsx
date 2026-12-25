@@ -51,7 +51,7 @@ export default function App() {
         <p className="muted">These are real character references from a community-maintained opening-episode recap. Their personality baselines are provisional simulation values, not asserted canon.</p>
         {Object.values(world.characters).map(actor => <div className="lore" key={actor.id}>
           <span className="tag community-report">{actor.evidence}</span><p><strong>{actor.displayName}</strong> · {actor.factionId ? world.factions[actor.factionId]?.displayName : 'Unaffiliated'}</p>
-          <small>{actor.personalityConfidence.replaceAll('_',' ').toLowerCase()} · influence {actor.influence}</small>
+          <small>{actor.personalityConfidence.replaceAll('_',' ').toLowerCase()} · influence {actor.influence} · personal stability {actor.personalStability}</small>
         </div>)}
         <p className="muted">Confirmed starting factions: {Object.keys(world.factions).length}. No organization is invented just to fill the map.</p>
         <div className="faction-create">
