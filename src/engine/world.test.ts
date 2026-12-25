@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { advanceWorldAutonomy, createOpeningWorld, createWorldFaction, setRelationship } from './world';
+import { advanceWorldAutonomy, createOpeningWorld, createWorldFaction, respondToDiplomaticProposal, setRelationship } from './world';
 
 describe('alternate-history world state', () => {
   it('starts with provisional real-character references and no invented canon factions', () => {
@@ -21,6 +21,17 @@ describe('alternate-history world state', () => {
     const next = advanceWorldAutonomy(world);
     expect(next.proposals.every(proposal => proposal.status === 'pending')).toBe(true);
     expect(next.tick).toBe(1);
+  });
+
+  it('records player acceptance or rejection of pending diplomacy', () => {
+    let world = createOpeningWorld(2024);
+    world = setRelationship(world, 'spoke', 'jamatop', 80);
+    const withProposal = advanceWorldAutonomy(world);
+    const proposal = withProposal.proposals[0];
+    if (!proposal) return;
+    const accepted = respondToDiplomaticProposal(withProposal, proposal.id, true);
+    expect(accepted.proposals.find(item => item.id === proposal.id)?.status).toBe('accepted');
+    expect(accepted.relationships[`${proposal.fromCharacterId}:${proposal.toCharacterId}`]).toBeGreaterThan(withProposal.relationships[`${proposal.fromCharacterId}:${proposal.toCharacterId}`] ?? 0);
   });
 
   it('creates factions only from characters that exist in the current simulation', () => {
