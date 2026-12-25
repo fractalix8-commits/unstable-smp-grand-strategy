@@ -125,6 +125,46 @@ create table if not exists public.territories (
   evidence_status text not null default 'UNCONFIRMED' check (evidence_status in ('VERIFIED','DISPUTED','UNKNOWN','UNCONFIRMED'))
 );
 
+
+create table if not exists public.locations (
+  id uuid primary key default gen_random_uuid(),
+  canon_key text unique,
+  display_name text not null,
+  dimension text not null default 'overworld',
+  territory_id uuid references public.territories(id),
+  map_position jsonb,
+  evidence_status text not null default 'UNCONFIRMED' check (evidence_status in ('VERIFIED','DISPUTED','UNKNOWN','UNCONFIRMED'))
+);
+
+create table if not exists public.faction_relations (
+  save_id uuid not null references public.saves(id) on delete cascade,
+  source_faction_id uuid not null references public.factions(id),
+  target_faction_id uuid not null references public.factions(id),
+  relation_type text not null default 'neutral',
+  trust integer not null default 0 check (trust between -100 and 100),
+  treaty_terms jsonb not null default '{}',
+  updated_at timestamptz not null default now(),
+  primary key(save_id, source_faction_id, target_faction_id),
+  check (source_faction_id <> target_faction_id)
+);
+
+create table if not exists public.diplomatic_proposals (
+  id uuid primary key default gen_random_uuid(),
+  save_id uuid not null references public.saves(id) on delete cascade,
+  proposer_character_id uuid references public.characters(id),
+  recipient_character_id uuid references public.characters(id),
+  proposer_faction_id uuid references public.factions(id),
+  recipient_faction_id uuid references public.factions(id),
+  proposal_type text not null check (proposal_type in ('alliance','trade','non_aggression','peace','independence','other')),
+  status text not null default 'pending' check (status in ('pending','accepted','rejected','expired','withdrawn')),
+  terms jsonb not null default '{}',
+  created_tick bigint not null,
+  resolved_tick bigint,
+  created_at timestamptz not null default now(),
+  check (proposer_character_id is not null or proposer_faction_id is not null),
+  check (recipient_character_id is not null or recipient_faction_id is not null)
+);
+
 create table if not exists public.territory_control (
   save_id uuid not null references public.saves(id) on delete cascade,
   territory_id uuid not null references public.territories(id),
@@ -254,7 +294,7 @@ declare table_name text;
 begin
   foreach table_name in array array[
     'world_snapshots','character_states','faction_states','faction_memberships',
-    'relationships','territory_control','item_inventory','market_quotes',
+    'relationships','faction_relations','diplomatic_proposals','territory_control','item_inventory','market_quotes',
     'player_orders','game_events'
   ] loop
     execute format('alter table public.%I enable row level security', table_name);
@@ -270,6 +310,7 @@ alter table public.canon_facts enable row level security;
 alter table public.characters enable row level security;
 alter table public.factions enable row level security;
 alter table public.territories enable row level security;
+alter table public.locations enable row level security;
 alter table public.item_catalog enable row level security;
 
 create policy "authenticated read lore sources" on public.lore_sources for select to authenticated using (true);
@@ -277,6 +318,7 @@ create policy "authenticated read canon facts" on public.canon_facts for select 
 create policy "authenticated read characters" on public.characters for select to authenticated using (true);
 create policy "authenticated read factions" on public.factions for select to authenticated using (true);
 create policy "authenticated read territories" on public.territories for select to authenticated using (true);
+create policy "authenticated read locations" on public.locations for select to authenticated using (true);
 create policy "authenticated read item catalog" on public.item_catalog for select to authenticated using (true);
 
 
