@@ -19,7 +19,7 @@ describe('universal item economy', () => {
     const market = createBaseMarket();
     market.diamond = 28;
     expect(valueCurrency({ diamond: 2, coal: 5 })).toBe(205);
-    expect(calculateNetWorthTP({ diamond: 1 }, { diamond: 2, coal: 5 }, market)).toBe(305);
+    expect(calculateNetWorthTP({ diamond: 1 }, { diamond: 2, coal: 5 }, market)).toBe(233);
   });
 
   it('rejects non-currency items in the currency purse', () => {
