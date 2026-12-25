@@ -170,3 +170,35 @@ export function advanceWorldAutonomy(world: WorldState): WorldState {
 
   return { ...world, tick, characters, proposals, decisions, events };
 }
+
+export function respondToDiplomaticProposal(
+  world: WorldState,
+  proposalId: string,
+  accepted: boolean
+): WorldState {
+  const proposal = world.proposals.find(item => item.id === proposalId);
+  if (!proposal || proposal.status !== 'pending') throw new Error('Pending diplomatic proposal not found');
+  const status = accepted ? 'accepted' : 'rejected';
+  const relationshipDelta = accepted ? 20 : -12;
+  const fromKey = relationshipKey(proposal.fromCharacterId, proposal.toCharacterId);
+  const toKey = relationshipKey(proposal.toCharacterId, proposal.fromCharacterId);
+  const nextAffinity = (world.relationships[fromKey] ?? 0) + relationshipDelta;
+  const reverseAffinity = (world.relationships[toKey] ?? 0) + relationshipDelta;
+  return {
+    ...world,
+    relationships: {
+      ...world.relationships,
+      [fromKey]: Math.max(-100, Math.min(100, nextAffinity)),
+      [toKey]: Math.max(-100, Math.min(100, reverseAffinity))
+    },
+    proposals: world.proposals.map(item => item.id === proposalId ? { ...item, status } : item),
+    events: [...world.events, {
+      id: `diplomacy-${proposalId}`,
+      tick: world.tick,
+      title: accepted ? 'Alliance proposal accepted' : 'Alliance proposal rejected',
+      description: accepted
+        ? 'The characters agree to a diplomatic relationship. The agreement can still change as the world develops.'
+        : 'The proposal is rejected, worsening the relationship between the parties.'
+    }]
+  };
+}
