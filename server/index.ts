@@ -1,6 +1,6 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { campaignFingerprint, createInitialCampaign } from '../src/engine/campaign.js';
+import { advanceCampaign, campaignFingerprint, createInitialCampaign, type CampaignState } from '../src/engine/campaign.js';
 
 type ApiUser = { id: string };
 type AuthContext = { client: SupabaseClient; user: ApiUser };
@@ -129,6 +129,53 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
       .eq('save_id', saveId).order('world_tick', { ascending: false }).limit(1).maybeSingle();
     if (snapshotError) return send(res, 400, { error: snapshotError.message });
     send(res, 200, { save, snapshot: snapshot ?? null });
+    return;
+  }
+
+  const advanceMatch = url.pathname.match(/^\/api\/saves\/([0-9a-f-]{36})\/advance$/i);
+  if (req.method === 'POST' && advanceMatch) {
+    let body: Record<string, unknown>;
+    try { body = await readJson(req); } catch (error) {
+      send(res, 400, { error: error instanceof Error ? error.message : 'Invalid JSON' });
+      return;
+    }
+    const saveId = advanceMatch[1];
+    const { data: save, error: saveError } = await auth.client
+      .from('saves').select('id,world_tick').eq('id', saveId).maybeSingle();
+    if (saveError) return send(res, 400, { error: saveError.message });
+    if (!save) return send(res, 404, { error: 'Save not found' });
+    const expectedTick = Number.isSafeInteger(body.expectedTick) ? Number(body.expectedTick) : save.world_tick;
+    if (expectedTick !== save.world_tick) {
+      return send(res, 409, { error: 'Stale world tick', currentWorldTick: save.world_tick });
+    }
+    const { data: snapshot, error: snapshotError } = await auth.client
+      .from('world_snapshots').select('state').eq('save_id', saveId)
+      .order('world_tick', { ascending: false }).limit(1).maybeSingle();
+    if (snapshotError) return send(res, 400, { error: snapshotError.message });
+    if (!snapshot?.state) return send(res, 409, { error: 'Save has no initial snapshot' });
+    const nextCampaign = advanceCampaign(snapshot.state as CampaignState);
+    const newTick = save.world_tick + 1;
+    const events = [
+      ...nextCampaign.game.events.filter(event => event.tick === newTick).map(event => ({
+        event_type: 'day_advance', title: event.title, description: event.description
+      })),
+      ...nextCampaign.world.events.filter(event => event.tick === newTick).map(event => ({
+        event_type: 'autonomous_world', title: event.title, description: event.description
+      }))
+    ];
+    const { data, error } = await auth.client.rpc('advance_save_with_snapshot', {
+      p_save_id: saveId,
+      p_expected_tick: save.world_tick,
+      p_new_tick: newTick,
+      p_state: nextCampaign,
+      p_state_hash: campaignFingerprint(nextCampaign),
+      p_events: events
+    });
+    if (error) {
+      const status = error.message.includes('STALE_WORLD_TICK') ? 409 : 400;
+      return send(res, status, { error: error.message });
+    }
+    send(res, 200, { result: data, state: nextCampaign });
     return;
   }
 
