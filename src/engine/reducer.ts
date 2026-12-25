@@ -1,21 +1,10 @@
-import type { GameOrder, GameState, Mineral, MineralMarket } from './types';
-import { MINERALS } from './types';
+import type { ItemId } from '../economy/catalog';
+import { ITEM_CATALOG } from '../economy/catalog';
+import { updateItemMarket } from '../economy/market';
+import type { GameOrder, GameState } from './types';
 import { randomFromSeed } from './rng';
 
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
-
-function updateMarket(seed: number, tick: number, previous: MineralMarket): MineralMarket {
-  const next = {} as MineralMarket;
-  MINERALS.forEach((mineral, index) => {
-    // The opening quote is deliberately followed by a visible market movement:
-    // diamond starts at 34 trade points and moves to 28 on the next day.
-    const movement = tick === 1 && mineral === 'diamond'
-      ? -6
-      : Math.round((randomFromSeed(seed + index * 7919, tick) - 0.5) * 12);
-    next[mineral] = Math.max(1, previous[mineral] + movement);
-  });
-  return next;
-}
 
 export function reduceGame(state: GameState, order: GameOrder): GameState {
   if (order.type === 'ADJUST_POLICY') {
@@ -26,16 +15,16 @@ export function reduceGame(state: GameState, order: GameOrder): GameState {
   const nextTick = state.tick + 1;
   const drift = randomFromSeed(state.seed, nextTick);
   const stability = clamp(state.stability + (drift > 0.55 ? 1 : drift < 0.2 ? -1 : 0), 0, 100);
-  const marketPrices = updateMarket(state.seed, nextTick, state.marketPrices);
-  const diamondChange = marketPrices.diamond - state.marketPrices.diamond;
+  const itemMarketPrices = updateItemMarket(state.seed, nextTick, state.itemMarketPrices);
+  const diamondChange = itemMarketPrices.diamond - state.itemMarketPrices.diamond;
   const marketNote = diamondChange === 0
-    ? 'Diamond prices held steady.'
-    : `Diamond prices ${diamondChange > 0 ? 'rose' : 'fell'} by ${Math.abs(diamondChange)} trade points per item.`;
+    ? 'The diamond commodity quote held steady.'
+    : `The diamond commodity quote ${diamondChange > 0 ? 'rose' : 'fell'} by ${Math.abs(diamondChange)} TP per item.`;
   const event = {
     id: `evt-${nextTick}`,
     tick: nextTick,
     title: `Day ${state.day + 1}`,
-    description: `The world advances. ${marketNote} Factions, autonomous actors and deeper economic systems will be introduced in later engine milestones.`
+    description: `The world advances. ${marketNote} Currency face values remain fixed; goods are valued at current market quotes.`
   };
 
   return {
@@ -43,14 +32,14 @@ export function reduceGame(state: GameState, order: GameOrder): GameState {
     tick: nextTick,
     day: state.day + 1,
     stability,
-    previousMarketPrices: state.marketPrices,
-    marketPrices,
+    previousItemMarketPrices: state.itemMarketPrices,
+    itemMarketPrices,
     events: [...state.events, event]
   };
 }
 
-export function getMineralPriceChange(state: GameState, mineral: Mineral): number {
-  return state.marketPrices[mineral] - state.previousMarketPrices[mineral];
+export function getItemPriceChange(state: GameState, item: ItemId): number {
+  return state.itemMarketPrices[item] - state.previousItemMarketPrices[item];
 }
 
 export function getPublicTrustLabel(trust: number): string {
@@ -72,13 +61,12 @@ export function getStabilityLabel(stability: number): string {
 }
 
 export function stateFingerprint(state: GameState): string {
+  const goods = Object.entries(state.goodsInventory).sort(([a], [b]) => a.localeCompare(b)).map(([id, quantity]) => `${id}:${quantity}`).join('|');
+  const purse = Object.entries(state.currencyPurse).sort(([a], [b]) => a.localeCompare(b)).map(([id, quantity]) => `${id}:${quantity}`).join('|');
+  const prices = ITEM_CATALOG.map(item => `${item.id}:${state.itemMarketPrices[item.id]}:${state.previousItemMarketPrices[item.id]}`).join('|');
   return [
-    state.seed,
-    state.tick,
-    state.day,
-    state.stability,
-    state.publicTrust,
-    MINERALS.map(mineral => `${mineral}:${state.minerals[mineral]}:${state.marketPrices[mineral]}:${state.previousMarketPrices[mineral]}`).join('|'),
+    state.seed, state.tick, state.day, state.stability, state.publicTrust,
+    goods, purse, prices,
     state.events.map(event => `${event.id}:${event.title}:${event.description}`).join('|')
   ].join('::');
 }
