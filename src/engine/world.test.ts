@@ -1,0 +1,46 @@
+import { describe, expect, it } from 'vitest';
+import { advanceWorldAutonomy, createOpeningWorld, createWorldFaction, setRelationship } from './world';
+
+describe('alternate-history world state', () => {
+  it('starts with provisional real-character references and no invented canon factions', () => {
+    const world = createOpeningWorld();
+    expect(Object.keys(world.characters)).toEqual(['spoke', 'jamatop', 'wemmbu']);
+    expect(world.factions).toEqual({});
+    expect(world.characters.spoke.evidence).toBe('COMMUNITY_REPORT');
+    expect(world.characters.spoke.personalityConfidence).toBe('PROVISIONAL_BASELINE');
+  });
+
+  it('advances autonomous actors deterministically', () => {
+    const world = createOpeningWorld(77);
+    expect(advanceWorldAutonomy(world)).toEqual(advanceWorldAutonomy(world));
+  });
+
+  it('creates diplomatic proposals without forcing acceptance', () => {
+    let world = createOpeningWorld(2024);
+    world = setRelationship(world, 'spoke', 'jamatop', 80);
+    const next = advanceWorldAutonomy(world);
+    expect(next.proposals.every(proposal => proposal.status === 'pending')).toBe(true);
+    expect(next.tick).toBe(1);
+  });
+
+  it('creates factions only from characters that exist in the current simulation', () => {
+    const world = createOpeningWorld();
+    const next = createWorldFaction(world, {
+      id: 'player-created-group',
+      displayName: 'Player-created group',
+      leaderCharacterId: 'spoke',
+      objectives: ['cooperate'],
+      influence: 1,
+      stability: 50
+    });
+    expect(next.characters.spoke.factionId).toBe('player-created-group');
+    expect(() => createWorldFaction(world, {
+      id: 'invalid',
+      displayName: 'Invalid',
+      leaderCharacterId: 'unknown',
+      objectives: [],
+      influence: 0,
+      stability: 50
+    })).toThrow('Faction members must exist');
+  });
+});
